@@ -176,11 +176,13 @@ exist only inside callouts.
 
 ### Tertiary
 
-- **Spark Yellow** (`spark-yellow`): sparkle glints only. Never text, never surfaces.
+- **Spark Yellow** (`spark-yellow`): sparkle glints and the edge of the holo card's reflection only.
+  Never text, never surfaces.
 - **Status** (`status-success`, `status-warning`, `status-error`, `status-info`): callouts only, as
   a 3px left rule over a light tint of the same hue.
 - **Ambient Violet** (`ambient-violet`): the cool blob drifting behind the page beside an orange
-  one, always heavily blurred. Never text, never surfaces, never edges.
+  one, always heavily blurred; also the cool half of the holo foil. Never text, never surfaces,
+  never edges.
 
 ### Neutral
 
@@ -323,11 +325,17 @@ icon in the status color and 14px body copy.
 
 The collectible. A 5:7 trading card on a dark slate base with an 11px inset printed border in 10%
 orange. Layers, bottom to top: content (the portrait, the name in uppercase Space Grotesk, the job
-title, an ability box with an orange left rule); an iridescent foil (orange, violet and cyan
-spectrum over a 17px λ pattern, color-dodge, 10% at rest and 25% on hover); a cursor-following white
-glare; an inner orange ambient glow; and a sheen border whose angle follows the cursor. On desktop
-it tilts in 3D toward the pointer; on mobile it turns with its way through the viewport. It follows
-the width of its column: the text keeps its size and the portrait gives way.
+title, an ability box with an orange left rule); an iridescent foil (Forge Orange turning into
+Ambient Violet and back, with a glint of Ice White, over a 17px λ pattern, color-dodge, 10% at rest
+and 44% while the card tilts); the reflection; a soft white glare that follows the cursor; an inner
+orange ambient glow; and a sheen border whose angle follows the cursor. The light is fixed: only
+near two tilts, one to each side, does the foil throw it back, as a white streak edged in the same
+hues and Spark Yellow that slides across the card against the turn. In between and at rest there is
+no streak. Text is printed above the foil: white text in a dark halo, muted and accent text on a
+matt plate, so it keeps AA contrast in the flash; the portrait takes the foil at half strength. On
+desktop it tilts in 3D toward the pointer; on mobile it turns with its way through the viewport and
+flashes once on the way in and once on the way out. It follows the width of its column: the text
+keeps its size and the portrait gives way.
 
 ### Hero Badge
 

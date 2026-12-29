@@ -2,12 +2,18 @@
     import type { Snippet } from 'svelte';
     import { Spring, prefersReducedMotion } from 'svelte/motion';
     import { MediaQuery } from 'svelte/reactivity';
+    import { facing, FOIL_ANGLE, reflection } from '#lib/utils/foil-light.js';
 
     interface Props {
         children: Snippet;
     }
 
     let { children }: Props = $props();
+
+    const MAX_TILT = 14;
+    // Scrolling tilts the card by up to 10deg, but most of that while it is half off-screen. It also
+    // moves the card past the light, so there the same tilt counts for more.
+    const MAX_SCROLL_TILT = 5.5;
 
     // Physics configuration
     const springInteract = { stiffness: 0.066, damping: 0.25 };
@@ -57,6 +63,18 @@
 
     // Scroll mode: touch (no hover) without reduced motion preference
     let isScrollMode = $derived(!hasFinePointer && !isReducedMotion);
+
+    // 7. REFLECTION: the light is fixed, so the tilt alone decides when the foil throws it back
+    let light = $derived(
+        reflection(
+            facing(
+                springRotate.current,
+                isScrollMode ? MAX_SCROLL_TILT : MAX_TILT
+            )
+        )
+    );
+    // The springs overshoot on the way back to rest; light has no negative.
+    let lit = $derived(Math.min(Math.max(springGlare.current.o, 0), 1));
 
     // Reference to the card element for scroll calculations
     let sceneElement = $state<HTMLElement | null>(null);
@@ -113,7 +131,7 @@
             springAngle.set(borderAngle);
             springBackground.set({ x: bgX, y: bgY });
             springPattern.set({ x: ptX, y: ptY });
-            springGlare.set({ x: glareX, y: glareY, o: 0.2 });
+            springGlare.set({ x: glareX, y: glareY, o: 0.75 });
             springTranslate.set(translateX);
         }
 
@@ -150,8 +168,8 @@
 
             // 1. Tilt
             springRotate.set({
-                x: -(centerY * 28), // Max tilt X
-                y: centerX * 28, // Max tilt Y
+                x: -(centerY * 2 * MAX_TILT),
+                y: centerX * 2 * MAX_TILT,
             });
 
             // 2. Glare (Follows mouse)
@@ -257,20 +275,31 @@
             style:--bg-y="{springBackground.current.y}%"
             style:--pt-x="{springPattern.current.x}%"
             style:--pt-y="{springPattern.current.y}%"
+            style:--foil-angle="{FOIL_ANGLE}deg"
+            style:--lit={lit}
+            style:--flash={lit * light.flash}
         ></div>
 
-        <!-- 3. The Glare (White Reflection) -->
+        <!-- 3. The Reflection (a streak that sweeps over the foil at the right angles) -->
+        <div
+            class="flash-layer"
+            style:--foil-angle="{FOIL_ANGLE}deg"
+            style:--streak="{light.at}%"
+            style:--flash={lit * light.flash}
+        ></div>
+
+        <!-- 4. The Glare (soft light that follows the pointer) -->
         <div
             class="glare-layer"
             style:--glare-x="{springGlare.current.x}%"
             style:--glare-y="{springGlare.current.y}%"
-            style:--glare-o={springGlare.current.o}
+            style:--glare-o={lit}
         ></div>
 
-        <!-- 4. The Edge Highlight -->
+        <!-- 5. The Edge Highlight -->
         <div class="border-glow"></div>
 
-        <!-- 5. The Sheen Border (follows the cursor angle) -->
+        <!-- 6. The Sheen Border (follows the cursor angle) -->
         <div
             class="sheen-layer"
             style:--border-angle={isStaticMode
@@ -299,11 +328,32 @@
         transform-style: preserve-3d;
         border-radius: var(--radius-card, 24px);
         background-color: #23252b; /* Dark Slate Base */
-        /* The base at 60%: shielded content paints it under itself so the foil glows through
+        /* The base at 72%: shielded content paints it under itself so the foil glows through
            only faintly (see data-holo-shield) */
-        --holo-shield-base: rgba(35, 37, 43, 0.6);
+        --holo-shield-base: rgba(35, 37, 43, 0.72);
+        /* The same, denser: for small text in a muted or accent colour */
+        --holo-plate: rgba(35, 37, 43, 0.95);
         /* How much a shielded copy of content (e.g. an image laid over itself) hides the foil */
         --holo-shield-strength: 0.5;
+        /* Shielded text without a box of its own: a dark halo in the base colour, unseen at rest,
+           that keeps it readable when the foil flashes behind it */
+        --holo-text-halo:
+            0 0 2px #23252b, 0 0 3px #23252b, 0 0 5px #23252b,
+            0 0 10px rgba(35, 37, 43, 0.8);
+        /* Foil colours: the two theme hues, brightened to glow, and the steps between them. The
+           cool ones lean warm, because color-dodge over the slate base pulls them toward blue and
+           green. */
+        --foil-ember: oklch(from var(--color-accent) 0.65 0.21 calc(h - 16));
+        --foil-orchid: oklch(
+            from var(--color-ambient-violet) 0.58 0.23 calc(h + 28)
+        );
+        --foil-violet: oklch(
+            from var(--color-ambient-violet) 0.57 0.27 calc(h + 8)
+        );
+        --foil-indigo: oklch(
+            from var(--color-ambient-violet) 0.57 0.25 calc(h - 6)
+        );
+        --foil-ice: oklch(from var(--color-text-subtle) 0.76 0.1 calc(h + 50));
         /* Printed border ~0.3cm (11px) - inset */
         box-shadow: inset 0 0 0 11px rgba(255, 128, 0, 0.1);
 
@@ -342,14 +392,11 @@
         border-radius: inherit;
         pointer-events: none;
 
-        /* Hidden by default for clean dark matte look */
-        opacity: 0.1;
+        /* A faint trace at rest, vivid while the card moves, at its strongest in the flash */
+        opacity: calc(0.1 + 0.34 * var(--lit, 0) + 0.22 * var(--flash, 0));
 
         /* BLENDING IS KEY: Color-dodge makes it shine on highlights, hidden on blacks */
         mix-blend-mode: color-dodge;
-
-        /* VIBRANCE BOOST: No brightness to preserve dark background */
-        filter: saturate(1.2);
 
         /*
            LAYER 1 (Top): The Lambda Texture
@@ -359,21 +406,24 @@
 
         /*
            LAYER 2 (Bottom): The Iridescent Spectrum
-           Lighter, neon colors - darker colors get eaten by color-dodge.
-           Tighter bands create "oil slick" effect.
+           The site's own light: forge orange turning into the ambient violet, with a glint of ice
+           between. Saturated, because color-dodge lifts only the channels a colour is strong in:
+           pure hues glow where pale ones turn to grey.
         */
         --gradient-spectrum: linear-gradient(
-            115deg,
-            transparent 15%,
-            oklch(0.85 0.11 150) 22%,
-            oklch(0.9 0.1 105) 29%,
-            oklch(0.8 0.12 60) 36%,
-            oklch(0.75 0.13 350) 43%,
-            oklch(0.72 0.13 293) 50%,
-            oklch(0.82 0.1 211) 57%,
-            oklch(0.85 0.11 150) 64%,
-            oklch(0.9 0.1 105) 71%,
-            transparent 85%
+            var(--foil-angle),
+            transparent 10%,
+            var(--color-accent-text) 18%,
+            var(--color-accent) 29%,
+            var(--foil-ember) 38%,
+            var(--foil-orchid) 45%,
+            var(--foil-violet) 52%,
+            var(--foil-indigo) 58%,
+            var(--foil-ice) 64%,
+            var(--foil-violet) 71%,
+            var(--foil-orchid) 77%,
+            var(--color-accent) 84%,
+            transparent 92%
         );
 
         background-image: var(--pattern-lambda), var(--gradient-spectrum);
@@ -397,7 +447,31 @@
             var(--bg-x) var(--bg-y);
 
         background-blend-mode: overlay;
-        transition: opacity 0.3s ease;
+    }
+
+    /* --- The Reflection --- */
+    /* Like the foil, it lies under shielded content (3). */
+    .flash-layer {
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+        pointer-events: none;
+
+        /* A white core that splits into colour at its edges */
+        background: linear-gradient(
+            var(--foil-angle),
+            transparent calc(var(--streak) - 30%),
+            rgb(from var(--foil-violet) r g b / 0.5) calc(var(--streak) - 17%),
+            rgb(from var(--foil-ice) r g b / 0.7) calc(var(--streak) - 7%),
+            var(--color-text) calc(var(--streak) - 1.5%),
+            var(--color-text) calc(var(--streak) + 1.5%),
+            rgb(from var(--color-sparkle) r g b / 0.6) calc(var(--streak) + 7%),
+            rgb(from var(--color-accent) r g b / 0.5) calc(var(--streak) + 17%),
+            transparent calc(var(--streak) + 30%)
+        );
+        /* Light only ever adds: no edge of the streak may darken the foil */
+        mix-blend-mode: screen;
+        opacity: calc(0.8 * var(--flash));
     }
 
     /* --- The Glare Layer (White washout) --- */
@@ -417,7 +491,6 @@
 
         mix-blend-mode: overlay;
         opacity: var(--glare-o);
-        transition: opacity 0.1s;
     }
 
     /* --- Border Glow --- */
@@ -466,11 +539,6 @@
         opacity: 1;
     }
 
-    /* Reveal holo foil on hover: vivid while tilting, the text still reads through color-dodge */
-    .holo-card.hovering .holo-layer {
-        opacity: 0.32;
-    }
-
     .holo-card.static-mode .sheen-layer {
         opacity: 1;
         --border-angle: -70deg; /* Light from right when tilted left */
@@ -483,22 +551,17 @@
     }
 
     .holo-card.static-mode .holo-layer {
-        opacity: 0.1; /* Balanced holo effect on mobile */
         background-position:
             center center,
             30% 30%;
-        transition: opacity 0.5s ease;
     }
 
+    .holo-card.static-mode .flash-layer,
     .holo-card.static-mode .glare-layer {
         display: none;
     }
 
     /* --- Scroll Mode (touch input with motion) --- */
-    .holo-card.scroll-mode .holo-layer {
-        opacity: 0.25;
-    }
-
     .holo-card.scroll-mode .sheen-layer {
         opacity: 1;
         /* Border angle follows tilt via spring */
