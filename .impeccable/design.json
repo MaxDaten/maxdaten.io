@@ -440,7 +440,7 @@
             "kind": "chip",
             "refersTo": "badge",
             "description": "Round monospace pill announcing availability.",
-            "html": "<span class=\"ds-badge\">Available for 2026</span>",
+            "html": "<span class=\"ds-badge\">Available for new projects</span>",
             "css": ".ds-badge { display: inline-block; padding: var(--raw-space-8) var(--raw-space-16); border-radius: var(--raw-radius-full); font-family: var(--font--mono), monospace; font-size: var(--raw-text-sm); color: var(--color-accent); background: var(--color-well); border: 1px solid rgba(var(--color-accent-rgb), var(--raw-opacity-muted)); }"
         },
         {
