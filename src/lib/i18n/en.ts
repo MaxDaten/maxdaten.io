@@ -8,7 +8,7 @@ export const en: TranslationKeys = {
     'hero.subheadline':
         'Modern product engineering, hands-on in your team. I build your product and the platform under it, and the knowledge stays.',
     'hero.facts':
-        '15+ years, from my own startup to 100M+ requests a day. Hamburg & remote.',
+        '15+ years, from my own startup to systems with 100M+ requests a day. Hamburg & remote.',
     'hero.ctaBook': 'Book a Call',
     'hero.ctaProjects': 'See my work',
     'hero.abilityDescription': 'Deployed to 700+ retail locations at Fielmann',
@@ -37,7 +37,7 @@ export const en: TranslationKeys = {
     // Services and selected results (home page)
     'services.title': 'What I do',
     'services.description':
-        'I work inside your team. When I leave, it carries on without me.',
+        'I work inside your team and enable it to build, ship and run its product on its own.',
     'services.platform.title': 'Platform Engineering',
     'services.platform.text':
         'The same tools on every laptop and in every build. Your teams run the platform themselves, with Kubernetes, GitOps, Nix and devenv.',
@@ -46,7 +46,7 @@ export const en: TranslationKeys = {
         'One automated path to production, with tests you can trust. Every merge can go live.',
     'services.product.title': 'Modern Product Engineering',
     'services.product.text':
-        'Small steps, shipped early and checked with real users. From the first idea to the finished screen.',
+        'Small steps, shipped early and checked with real users. From the first idea to a product in use.',
     'results.title': 'Selected work',
     'results.klingel.title': '100M+ requests a day',
     'results.klingel.text':

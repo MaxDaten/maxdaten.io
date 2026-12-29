@@ -8,7 +8,7 @@ export const de: TranslationKeys = {
     'hero.subheadline':
         'Moderne Produktentwicklung, hands-on in Ihrem Team. Ich entwickle Ihr Produkt und die Plattform darunter. Das Wissen bleibt bei Ihnen.',
     'hero.facts':
-        '15+ Jahre Erfahrung, vom eigenen Startup bis zu über 100 Mio. Requests am Tag. Hamburg & remote.',
+        '15+ Jahre Erfahrung, vom eigenen Startup bis zu Systemen mit über 100 Mio. Requests am Tag. Hamburg & remote.',
     'hero.ctaBook': 'Gespräch buchen',
     'hero.ctaProjects': 'Projekte ansehen',
     'hero.abilityDescription': 'Ausgerollt in 700+ Fielmann-Filialen',
@@ -37,7 +37,7 @@ export const de: TranslationKeys = {
     // Services and selected results (home page)
     'services.title': 'Leistungen',
     'services.description':
-        'Ich arbeite in Ihrem Team mit. Wenn ich gehe, macht es ohne mich weiter.',
+        'Ich arbeite in Ihrem Team mit und befähige es, sein Produkt selbst zu entwickeln, auszuliefern und zu betreiben.',
     'services.platform.title': 'Platform Engineering',
     'services.platform.text':
         'Dieselben Werkzeuge auf jedem Laptop und in jedem Build. Ihre Teams betreiben die Plattform selbst, mit Kubernetes, GitOps, Nix und devenv.',
@@ -46,7 +46,7 @@ export const de: TranslationKeys = {
         'Ein automatisierter Weg in die Produktion, mit Tests, auf die Verlass ist. Jeder Merge kann live gehen.',
     'services.product.title': 'Moderne Produktentwicklung',
     'services.product.text':
-        'Kleine Schritte, früh ausgeliefert und mit echten Nutzern geprüft. Von der ersten Idee bis zur fertigen Oberfläche.',
+        'Kleine Schritte, früh ausgeliefert und mit echten Nutzern geprüft. Von der ersten Idee bis zum Produkt im Einsatz.',
     'results.title': 'Ausgewählte Projekte',
     'results.klingel.title': 'Über 100 Mio. Requests am Tag',
     'results.klingel.text':
