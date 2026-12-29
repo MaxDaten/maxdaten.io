@@ -2,15 +2,16 @@ import type { TranslationKeys } from './types';
 
 export const de: TranslationKeys = {
     // Hero
-    'hero.badge': 'Verfügbar für 2026',
+    'hero.badge': 'Verfügbar für neue Projekte',
     'hero.headline': 'Software, die liefert',
     'hero.headlineAccent': 'Systeme, die skalieren',
     'hero.subheadline':
-        'Ich entwickle Ihr Produkt und die Plattform darunter — Kubernetes, Nix, Continuous Delivery. Hands-on in Ihrem Team, und das Wissen bleibt. Hamburg & remote.<br><br>Freelance Platform & Product Engineer mit 15+ Jahren Erfahrung in Produktentwicklung, Plattform-Architektur und Tech-Leadership — vom Startup bis zu Systemen mit 100M+ Requests am Tag.',
+        'Moderne Produktentwicklung, hands-on in Ihrem Team. Ich entwickle Ihr Produkt und die Plattform darunter. Das Wissen bleibt bei Ihnen.',
+    'hero.facts':
+        '15+ Jahre Erfahrung, vom eigenen Startup bis zu über 100 Mio. Requests am Tag. Hamburg & remote.',
     'hero.ctaBook': 'Gespräch buchen',
     'hero.ctaProjects': 'Projekte ansehen',
-    'hero.abilityDescription': 'Ausgerollt an 700+ Fielmann-Filialen',
-    'hero.techTag5': 'Beratung auf Deutsch',
+    'hero.abilityDescription': 'Ausgerollt in 700+ Fielmann-Filialen',
 
     // Navigation
     'nav.blog': 'Blog',
@@ -31,30 +32,34 @@ export const de: TranslationKeys = {
 
     // Recent Posts
     'recentPosts.title': 'Blog-Beiträge',
-    'recentPosts.description': 'Neueste Blog-Beiträge',
-    'recentPosts.viewMore': 'Alle anzeigen',
+    'recentPosts.viewMore': 'Alle Beiträge',
 
     // Services and selected results (home page)
     'services.title': 'Leistungen',
     'services.description':
-        'Hands-on und gemeinsam mit Ihrem Team – damit das Wissen bleibt, wenn ich gehe.',
+        'Ich arbeite in Ihrem Team mit. Wenn ich gehe, macht es ohne mich weiter.',
     'services.platform.title': 'Platform Engineering',
     'services.platform.text':
-        'Entwicklerplattformen und Toolchains, die Ihre Teams selbst betreiben: Kubernetes, GitOps und reproduzierbare Umgebungen mit Nix und devenv, damit jeder Entwickler und jeder CI-Lauf dieselben Werkzeuge nutzt.',
+        'Dieselben Werkzeuge auf jedem Laptop und in jedem Build. Ihre Teams betreiben die Plattform selbst, mit Kubernetes, GitOps, Nix und devenv.',
     'services.delivery.title': 'Continuous Delivery',
     'services.delivery.text':
-        'Von fragilen Release-Pipelines zu Continuous Delivery: Trunk-based Development, verlässliche Testautomatisierung und ein automatisierter Weg in die Produktion.',
+        'Ein automatisierter Weg in die Produktion, mit Tests, auf die Verlass ist. Jeder Merge kann live gehen.',
     'services.product.title': 'Moderne Produktentwicklung',
     'services.product.text':
-        'End-to-End – von der Infrastruktur bis zur Oberfläche: Ich stärke Ihr Team in strategischer Problemlösung, agiler Entwicklung in kleinen Schritten und der engen Verzahnung mit echtem Nutzerfeedback.',
+        'Kleine Schritte, früh ausgeliefert und mit echten Nutzern geprüft. Von der ersten Idee bis zur fertigen Oberfläche.',
     'results.title': 'Ausgewählte Projekte',
-    'results.description': 'Ergebnisse aus bisherigen Projekten.',
-    'results.klingel':
-        'Plattform und Delivery für eine E-Commerce-Gruppe mit über 100 Mio. Requests am Tag und täglich 20 Mio. Produkt-Updates ohne Störungen.',
-    'results.fielmann':
-        'Tech Lead für ein Produkt zur optometrischen Vermessung für die Anpassung von Brillengläsern, ausgerollt in über 700 Filialen.',
-    'results.papego':
-        'Mitgründer des Unternehmens hinter Papego, ausgezeichnet mit dem German Design Award 2018.',
+    'results.klingel.title': 'Über 100 Mio. Requests am Tag',
+    'results.klingel.text':
+        'Plattform und Delivery für eine E‑Commerce-Gruppe. Täglich 20 Mio. Produkt-Updates, ohne Störungen.',
+    'results.fielmann.title': 'Brillengläser nach Maß in 700+ Filialen',
+    'results.fielmann.text':
+        'Mit der Tablet-App messen Optiker, wie die Gläser vor den Augen sitzen müssen. Die Rolle des technischen PM habe ich gemeinsam mit dem Rollout-Manager übernommen.',
+    'results.papego.title': 'Papego: Das Buch bleibt zu Hause',
+    'results.papego.text':
+        'Ein gedrucktes Buch auf dem Smartphone weiterlesen. German Design Award 2018. Daneben haben wir bei Briends zu Produktentwicklung und technischem Produktmanagement beraten.',
+
+    // Closing call to action (home page)
+    'closing.title': 'Was haben Sie vor?',
 
     // Meta / SEO
     'meta.title': 'Platform & Product Engineer, Hamburg | Jan-Philip Loos',

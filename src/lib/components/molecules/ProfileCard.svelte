@@ -9,7 +9,7 @@
 </script>
 
 <!-- The profile trading card. Its parent should set `container-type: inline-size` so the card
-     can scale down below 450px. -->
+     can follow its width. -->
 <!-- The card face is English on both home pages; only the ability description is translated. -->
 <HoloCard>
     <div class="trading-card" lang="en">
@@ -25,7 +25,7 @@
                 alt="Jan-Philip Loos"
                 loading="eager"
                 fetchpriority="high"
-                sizes="(max-width: 767px) 90vw, 450px"
+                sizes="(max-width: 767px) 90vw, 436px"
             />
             <!-- The same image again above the foil: it covers the foiled one at 50%, so the
                  shimmer shows at half strength across the face. -->
@@ -36,23 +36,12 @@
                     alt=""
                     loading="eager"
                     fetchpriority="high"
-                    sizes="(max-width: 767px) 90vw, 450px"
+                    sizes="(max-width: 767px) 90vw, 436px"
                 />
             </div>
         </div>
         <div class="card-name">JAN-PHILIP</div>
-        <div class="stat-rows">
-            <div class="stat-row">
-                <span class="stat-label">CLASS</span>
-                <span class="stat-value"
-                    >Freelance Platform & Product Engineer</span
-                >
-            </div>
-            <div class="stat-row">
-                <span class="stat-label">SPECIALTY</span>
-                <span class="stat-value">Product Engineering</span>
-            </div>
-        </div>
+        <div class="card-role">Freelance Platform & Product Engineer</div>
         <!-- Shielded from the foil: the shimmer only glows faintly behind the ability text. -->
         <div class="ability-box" data-holo-shield>
             <div class="ability-header">
@@ -74,15 +63,9 @@
         display: flex;
         flex-direction: column;
         gap: var(--space-inline);
-        width: 450px;
+        /* Follows its container; the text keeps its size and the portrait gives way. */
+        width: 100cqi;
         aspect-ratio: 5 / 7;
-        overflow: hidden;
-
-        /* Dynamic scaling using container queries */
-        @container (max-width: 450px) {
-            /* Scale = container width / card width */
-            zoom: calc(100cqi / 450px);
-        }
     }
 
     .card-header {
@@ -106,7 +89,8 @@
 
     .avatar-container {
         position: relative;
-        aspect-ratio: 4 / 3;
+        flex: 1;
+        min-height: 60cqi;
         border-radius: var(--radius-block);
         overflow: hidden;
         background-color: rgba(var(--color-text-rgb), var(--opacity-tint));
@@ -116,6 +100,7 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
+            object-position: 50% 18%;
         }
     }
 
@@ -136,33 +121,13 @@
         letter-spacing: 0.05em;
     }
 
-    .stat-rows {
-        display: flex;
-        flex-direction: column;
-        gap: var(--space-inline);
-    }
-
-    .stat-row {
-        display: flex;
-        flex-direction: column;
-        gap: var(--space-hairline);
-        font-size: var(--text-caption);
-    }
-
-    .stat-label {
-        font-size: var(--text-micro);
-        letter-spacing: 0.05em;
-        color: var(--color-text-dim);
-        text-transform: uppercase;
-    }
-
-    .stat-value {
+    .card-role {
+        /* 37 monospace characters on one line, down to the smallest readable size. */
+        font-size: clamp(var(--text-caption), 100cqi / 23, var(--text-small));
         color: var(--color-text);
-        font-size: var(--text-small);
     }
 
     .ability-box {
-        margin-top: auto;
         /* The well over the mostly opaque card base, which dims the foil beneath to a faint glow. */
         background:
             linear-gradient(var(--color-well), var(--color-well)),
@@ -183,9 +148,9 @@
     }
 
     .pro-badge {
-        font-size: var(--text-micro);
+        font-size: var(--text-caption);
         font-weight: 700;
-        padding: var(--space-hairline) var(--space-inline);
+        padding: 0 var(--space-inline);
         background-color: var(--color-accent);
         color: var(--color-text-inverse);
         border-radius: var(--radius-tag);
@@ -201,17 +166,17 @@
     .ability-description {
         font-size: var(--text-caption);
         color: var(--color-text-dim);
-        line-height: var(--text-body-leading);
-        margin: var(--space-hairline) 0 0 0;
+        line-height: var(--leading-ui);
+        margin: 0;
     }
 
     .card-footer {
-        font-size: var(--text-micro);
+        font-size: var(--text-caption);
         font-weight: 500;
         letter-spacing: 0.05em;
         color: var(--color-text-dim);
         text-align: center;
-        padding-top: var(--space-tight);
+        padding-top: var(--space-inline);
         border-top: 1px solid var(--color-hairline);
     }
 </style>

@@ -1,4 +1,5 @@
 <script lang="ts">
+    import Closing from '#lib/components/organisms/Closing.svelte';
     import Hero from '#lib/components/organisms/Hero.svelte';
     import RecentPosts from '#lib/components/organisms/RecentPosts.svelte';
     import Services from '#lib/components/organisms/Services.svelte';
@@ -21,5 +22,6 @@
         {#if posts && posts.length > 0}
             <RecentPosts {posts} />
         {/if}
+        <Closing />
     </div>
 </PageTransition>

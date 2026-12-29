@@ -3,7 +3,9 @@ import { test, expect } from '@playwright/test';
 test.describe('i18n — German home page (/)', () => {
     test('renders German content', async ({ page }) => {
         await page.goto('/');
-        await expect(page.locator('.badge')).toHaveText('Verfügbar für 2026');
+        await expect(page.locator('.badge')).toHaveText(
+            'Verfügbar für neue Projekte'
+        );
         await expect(page.locator('.headline')).toContainText(
             'Software, die liefert.'
         );
@@ -41,7 +43,7 @@ test.describe('i18n — German home page (/)', () => {
             .locator('meta[name="description"]')
             .getAttribute('content');
         expect(description).toBe(
-            'Ich entwickle Ihr Produkt und die Plattform darunter — Kubernetes, Nix, Continuous Delivery. Hands-on in Ihrem Team, und das Wissen bleibt. Hamburg & remote.'
+            'Moderne Produktentwicklung, hands-on in Ihrem Team. Ich entwickle Ihr Produkt und die Plattform darunter. Das Wissen bleibt bei Ihnen.'
         );
     });
 
@@ -99,7 +101,9 @@ test.describe('i18n — German home page (/)', () => {
 test.describe('i18n — English home page (/en/)', () => {
     test('renders English content', async ({ page }) => {
         await page.goto('/en');
-        await expect(page.locator('.badge')).toHaveText('Available for 2026');
+        await expect(page.locator('.badge')).toHaveText(
+            'Available for new projects'
+        );
         await expect(page.locator('.headline')).toContainText(
             'Products that ship.'
         );
@@ -120,7 +124,7 @@ test.describe('i18n — English home page (/en/)', () => {
             .locator('meta[name="description"]')
             .getAttribute('content');
         expect(description).toBe(
-            'I build your product and the platform under it: Kubernetes, Nix, continuous delivery. Hands-on in your team, and the knowledge stays. Hamburg & remote.'
+            'Modern product engineering, hands-on in your team. I build your product and the platform under it, and the knowledge stays.'
         );
     });
 
@@ -266,7 +270,7 @@ test.describe('i18n — home page services and results', () => {
             page.getByRole('heading', { level: 2, name: 'What I do' })
         ).toBeVisible();
         await expect(
-            page.getByText(/reproducible environments with Nix and devenv/)
+            page.getByText(/Kubernetes, GitOps, Nix and devenv/)
         ).toBeVisible();
         await expect(
             page.getByRole('heading', {
@@ -275,13 +279,16 @@ test.describe('i18n — home page services and results', () => {
             })
         ).toBeVisible();
         await expect(
-            page.getByText(/strengthen your team’s strategic problem solving/)
+            page.getByText(/shipped early and checked with real users/)
         ).toBeVisible();
         await expect(
             page.getByRole('heading', { level: 2, name: 'Selected work' })
         ).toBeVisible();
         await expect(page.getByText('Klingel Gruppe')).toBeVisible();
         await expect(page.getByText('2021–2023')).toBeVisible();
+        await expect(
+            page.getByRole('heading', { level: 2, name: 'What do you want' })
+        ).toBeVisible();
     });
 
     test('/ shows the same sections in German', async ({ page }) => {
@@ -290,7 +297,7 @@ test.describe('i18n — home page services and results', () => {
             page.getByRole('heading', { level: 2, name: 'Leistungen' })
         ).toBeVisible();
         await expect(
-            page.getByText(/Ich stärke Ihr Team in strategischer Problemlösung/)
+            page.getByText(/früh ausgeliefert und mit echten Nutzern geprüft/)
         ).toBeVisible();
         await expect(
             page.getByRole('heading', {
@@ -317,6 +324,16 @@ test('outside production the language switcher stays on this host', async ({
 });
 
 test.describe('Home links', () => {
+    test('"See my work" leads to the results on the same page', async ({
+        page,
+    }) => {
+        await page.goto('/en');
+        await page.getByRole('link', { name: 'See my work' }).click();
+        await expect(
+            page.getByRole('heading', { level: 2, name: 'Selected work' })
+        ).toBeInViewport();
+    });
+
     test('the logo leads to the home page in the page language', async ({
         page,
     }) => {

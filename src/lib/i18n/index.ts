@@ -14,9 +14,9 @@ export function t(locale: Locale, key: keyof TranslationKeys): string {
     return translations[locale]?.[key] ?? translations[defaultLocale][key];
 }
 
-/** First paragraph of the hero subheadline as plain text, for places that can't render HTML. */
+/** The pitch in one line: meta description, OG card and llms.txt. */
 export function heroSummary(locale: Locale): string {
-    return t(locale, 'hero.subheadline').split('<br><br>')[0];
+    return t(locale, 'hero.subheadline');
 }
 
 /** German pages: the German home and the legal pages. Everything else is English. */

@@ -45,7 +45,6 @@
 
     /* Ambient background hues (never text or surfaces) */
     --raw-color-purple-800: #6b21a8;
-    --raw-color-blue-900: #1e3a8a;
 
     /* RGB values for grays */
     --raw-color-gray-900-rgb: 28, 30, 38;
@@ -107,15 +106,8 @@
     --color-bar-start: rgba(var(--color-accent-shade-rgb), 0.3);
     --color-bar-end: rgba(var(--color-accent-shade-rgb), 0.1);
     --color-sparkle: var(--raw-color-yellow-400);
-    /* Hero headline accent: forge orange warming to the lighter text orange. */
-    --color-accent-gradient: linear-gradient(
-        90deg,
-        var(--raw-color-orange-500) 0%,
-        var(--raw-color-orange-400) 100%
-    );
     /* Drifting background blobs (Bubbles), next to the accent. */
     --color-ambient-violet: var(--raw-color-purple-800);
-    --color-ambient-blue: var(--raw-color-blue-900);
     /* Merged band (home services): ambient violet and forge light pooled in opposite corners. */
     --color-merged-glow-violet: color-mix(
         in srgb,

@@ -5,7 +5,8 @@
         /** h1 when the section title is the page title. */
         headingLevel?: 'h1' | 'h2';
         description?: string | undefined;
-        align?: 'left' | 'top' | 'right';
+        /** top: centred above the content; start: a left-aligned heading row, the button at its end. */
+        align?: 'top' | 'start';
         button?: import('svelte').Snippet;
         children?: import('svelte').Snippet;
     }
@@ -82,37 +83,37 @@
             place-items: center;
         }
 
-        @media (min-width: 901px) {
-            &.left {
-                .title-area {
-                    order: 1;
-                }
-                .content-area {
-                    order: 2;
-                }
-            }
-            &.right {
-                .title-area {
-                    order: 2;
-                }
-                .content-area {
-                    order: 1;
-                }
-            }
-            &.top {
-                flex-direction: column;
-                .title-area {
-                    order: 1;
+        &.top {
+            flex-direction: column;
+
+            .title-area {
+                @media (min-width: 901px) {
                     max-width: 600px;
-                }
-                .content-area {
-                    order: 2;
-                    width: 100%;
                 }
             }
         }
-        @media (max-width: 900px) {
+
+        &.start {
             flex-direction: column;
+            align-items: stretch;
+            padding: var(--space-major) 0;
+
+            .title-area {
+                flex-direction: row;
+                align-items: baseline;
+                justify-content: space-between;
+                text-align: start;
+            }
+
+            h2 {
+                margin: 0;
+                font-size: var(--text-section);
+                font-weight: 700;
+
+                @media (max-width: 767px) {
+                    font-size: var(--text-section-compact);
+                }
+            }
         }
     }
 </style>

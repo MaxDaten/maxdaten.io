@@ -40,8 +40,12 @@ export function formatPostDate(dateStr: string): string {
         }
     }
 
-    // For older posts, use uppercase absolute date
-    return date
+    return formatAbsoluteDate(dateStr);
+}
+
+/** The date alone, uppercase ("JAN 20, 2026"): for prerendered lists, where "Today" would go stale. */
+export function formatAbsoluteDate(dateStr: string): string {
+    return new Date(dateStr)
         .toLocaleDateString('en-US', {
             month: 'short',
             day: 'numeric',

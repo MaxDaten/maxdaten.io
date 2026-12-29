@@ -14,7 +14,6 @@
 
 :root {
     /* Primitive typography - Major Third scale (1.25 ratio) */
-    --raw-text-2xs: calc(10rem / 18);
     --raw-text-xs: calc(12rem / 18);
     --raw-text-sm: calc(14rem / 18);
     --raw-text-base: calc(16rem / 18);
@@ -24,6 +23,7 @@
     --raw-text-2xl: calc(31rem / 18);
     --raw-text-3xl: calc(39rem / 18);
     --raw-text-4xl: calc(49rem / 18);
+    --raw-text-5xl: calc(61rem / 18);
 
     /* Primitive line-heights */
     --raw-leading-tight: 1.1;
@@ -47,11 +47,16 @@
     --text-caption: var(--raw-text-xs);
     /* Lead paragraphs and large buttons. */
     --text-large: var(--raw-text-lg);
-    /* Trading-card stat labels and fine print (monospace, uppercase). */
-    --text-micro: var(--raw-text-2xs);
-    /* The hero and profile headline; the compact step applies below 768px. */
+    /* The hero headline at its largest; it shrinks to keep each sentence on one line. */
+    --text-hero: var(--raw-text-5xl);
+    /* The profile headline; the compact step applies below 768px. */
     --text-display: var(--raw-text-4xl);
     --text-display-compact: var(--raw-text-3xl);
+    /* Home page section titles; the compact step applies below 768px. */
+    --text-section: var(--raw-text-3xl);
+    --text-section-compact: var(--raw-text-2xl);
+    /* Titles inside a home page section: services, results. */
+    --text-title: var(--raw-text-xl);
     /* The holo card's name line. */
     --text-card-name: var(--raw-text-xl);
     /* Headings, as DESIGN.md sets them: page H1 2.5rem (2rem on phones), H2 1.8rem, H3 1.5rem. */
