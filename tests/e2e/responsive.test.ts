@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { type Page, expect, test } from '@playwright/test';
 
 /**
  * body { overflow-x: hidden } hides anything wider than the viewport instead of letting the page
@@ -124,13 +124,111 @@ for (const path of ['/', '/en']) {
 test.describe('services drawing', () => {
     test.use({ viewport: { width: 1280, height: 900 } });
 
+    // Scrolls until the drawing's top edge is `top` pixels below the viewport's.
+    const scrollDrawingTo = (page: Page, top: number) =>
+        page.evaluate((top) => {
+            const now = document
+                .querySelector('#services .drawing')!
+                .getBoundingClientRect().top;
+            scrollBy({ top: now - top, behavior: 'instant' });
+        }, top);
+
+    // The height of the window's face, and where the layers below sit relative to the first.
+    const drawing = (page: Page) =>
+        page.evaluate(() => {
+            const box = (selector: string) =>
+                document
+                    .querySelector(`#services .layer${selector}`)
+                    ?.getBoundingClientRect();
+            const first = box('.product polygon.base')!.top;
+            return {
+                window: Math.round(box('.product .part.top')!.height),
+                layers: ['delivery', 'platform'].flatMap((layer) => {
+                    const slab = box(`.${layer} polygon.base`);
+                    return slab ? [Math.round(slab.top - first)] : [];
+                }),
+            };
+        });
+
+    const flat = { window: 242, layers: [] };
+    const open = { window: 124, layers: [192, 384] };
+
+    test('turns the window into a stack on scroll and back', async ({
+        page,
+    }) => {
+        await page.emulateMedia({ reducedMotion: 'no-preference' });
+        await page.goto('/');
+        await scrollDrawingTo(page, 610);
+        await expect.poll(() => drawing(page)).toEqual(flat);
+        await scrollDrawingTo(page, 100);
+        await expect.poll(() => drawing(page)).toEqual(open);
+        await scrollDrawingTo(page, 610);
+        await expect.poll(() => drawing(page)).toEqual(flat);
+    });
+
+    test('shows the plain window until the visitor scrolls', async ({
+        page,
+    }) => {
+        // So tall that the section is in view from the start.
+        await page.setViewportSize({ width: 1280, height: 2000 });
+        await page.emulateMedia({ reducedMotion: 'no-preference' });
+        await page.goto('/');
+        await expect.poll(() => drawing(page)).toEqual(flat);
+    });
+
+    test('outlines the layer of the service pointed at, without moving it', async ({
+        page,
+    }) => {
+        await page.emulateMedia({ reducedMotion: 'no-preference' });
+        await page.goto('/');
+        await scrollDrawingTo(page, 100);
+        await expect.poll(() => drawing(page)).toEqual(open);
+        await page.locator('.callouts li').nth(1).hover();
+        const edge = (layer: string) =>
+            page.locator(`#services .layer.${layer} polygon.base.top`);
+        await expect(edge('delivery')).toHaveCSS('stroke', 'rgb(255, 128, 0)');
+        await expect(edge('platform')).not.toHaveCSS(
+            'stroke',
+            'rgb(255, 128, 0)'
+        );
+        expect(await drawing(page)).toEqual(open);
+
+        const light = (layer: string) =>
+            page.locator(`#services .layer.${layer} .light`).first();
+        await expect(light('delivery')).toHaveCSS('opacity', '1');
+        await expect(light('platform')).toHaveCSS('opacity', '0');
+        // Halfway through its lap it is halfway around, not waiting at the start.
+        const halfway = await light('delivery').evaluate((path) => {
+            const [lap] = path
+                .getAnimations()
+                .filter((animation) => animation instanceof CSSAnimation);
+            lap.pause();
+            lap.currentTime =
+                Number(lap.effect!.getComputedTiming().duration) / 2;
+            return parseFloat(getComputedStyle(path).strokeDashoffset);
+        });
+        expect(halfway).toBeCloseTo(30 - 50);
+
+        await page.emulateMedia({ reducedMotion: 'reduce' });
+        await expect(light('delivery')).toHaveCSS('opacity', '0');
+    });
+
+    test('keeps the stack open under reduced motion', async ({ page }) => {
+        await page.emulateMedia({ reducedMotion: 'reduce' });
+        await page.goto('/');
+        await scrollDrawingTo(page, 610);
+        await expect.poll(() => drawing(page)).toEqual(open);
+    });
+
     test('wires each service to the middle of its layer', async ({ page }) => {
         await page.goto('/');
+        await scrollDrawingTo(page, 100);
+        await expect.poll(() => drawing(page)).toEqual(open);
         const offsets = await page.$$eval('#services .wire', (wires) =>
             ['product', 'delivery', 'platform'].map((layer, index) => {
                 const slab = [
                     ...document.querySelectorAll(
-                        `#services .layer.${layer} > polygon.base`
+                        `#services .layer.${layer} polygon.base`
                     ),
                 ].map((face) => face.getBoundingClientRect());
                 const top = Math.min(...slab.map((box) => box.top));

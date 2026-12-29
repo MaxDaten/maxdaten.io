@@ -14,28 +14,6 @@
         delivery: 'loop',
         product: 'pointer',
     };
-    // A title kindles as an event, not scrubbed: once its wire crosses the scan line, 60% down the
-    // viewport, a spark leaves the layer and the reveal plays on the clock. Scrolling back above
-    // the line puts it out again.
-    let wires: HTMLElement[] = $state([]);
-    let kindled = $state(services.map(() => false));
-
-    $effect(() => {
-        const observer = new IntersectionObserver(
-            (entries) => {
-                for (const entry of entries) {
-                    const index = wires.indexOf(entry.target as HTMLElement);
-                    const { top, height } = entry.boundingClientRect;
-                    const line = entry.rootBounds?.bottom ?? innerHeight * 0.6;
-                    kindled[index] = top + height / 2 < line;
-                }
-            },
-            { rootMargin: '0px 0px -40% 0px', threshold: [0, 0.5, 1] }
-        );
-        for (const wire of wires) observer.observe(wire);
-        return () => observer.disconnect();
-    });
-
     // Names, dates and roles read the same in both languages; only the outcome is translated.
     const results: {
         id: 'klingel' | 'fielmann' | 'papego';
@@ -76,8 +54,8 @@
 
     <!-- Callouts, as in a technical drawing: a wire runs from each layer and underlines its name. -->
     <ol class="callouts">
-        {#each services as service, index (service)}
-            <li class:kindled={kindled[index]}>
+        {#each services as service (service)}
+            <li>
                 <h3>
                     <!-- Names the layer where the wire can't reach the drawing (narrow screens). -->
                     <span class="glyph" aria-hidden="true">
@@ -91,8 +69,7 @@
                         >{t(locale, `services.${service}.title`)}</span
                     >
                 </h3>
-                <span class="wire" aria-hidden="true" bind:this={wires[index]}
-                ></span>
+                <span class="wire" aria-hidden="true"></span>
                 <p>{t(locale, `services.${service}.text`)}</p>
             </li>
         {/each}
@@ -157,11 +134,23 @@
             padding: var(--space-block);
         }
 
-        /* Pointing at a service slides its layer out of the stack. */
-        &:has(.callouts li:nth-child(1):hover) :global(.layer.product),
-        &:has(.callouts li:nth-child(2):hover) :global(.layer.delivery),
-        &:has(.callouts li:nth-child(3):hover) :global(.layer.platform) {
-            transform: translateX(14px);
+        /* Pointing at a service carries its wire on around the layer. */
+        @media (hover: hover) {
+            &:has(.callouts li:nth-child(1):hover) :global(.product),
+            &:has(.callouts li:nth-child(2):hover) :global(.delivery),
+            &:has(.callouts li:nth-child(3):hover) :global(.platform) {
+                :global(.base) {
+                    stroke: var(--color-accent);
+                    stroke-width: 2;
+                }
+
+                @media (prefers-reduced-motion: no-preference) {
+                    :global(.light) {
+                        opacity: 1;
+                        animation: run 6s linear infinite;
+                    }
+                }
+            }
         }
     }
 
@@ -189,10 +178,6 @@
     }
 
     .stack {
-        /* Over the wires: a layer sliding out covers the end of its own. */
-        position: relative;
-        z-index: 1;
-
         @media (max-width: 900px) {
             display: grid;
             justify-items: center;
@@ -281,29 +266,18 @@
         }
     }
 
-    /* From the layer's corner, across the gap, along the whole title. A faint wire always lies
-     * there; the live one is drawn over it. */
+    /* From the layer's corner, across the gap, along the whole title. */
     .wire {
         position: absolute;
         top: calc(var(--title) - var(--wire) / 2);
         left: calc(-67 * var(--unit));
         right: 0;
         height: var(--wire);
-        background: rgba(var(--color-accent-rgb), var(--opacity-border));
-        transition: box-shadow 0.2s ease-in-out;
-
-        /* The live wire. */
-        &::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(
-                to right,
-                var(--color-accent),
-                rgba(var(--color-accent-rgb), var(--opacity-border))
-            );
-            transform-origin: left;
-        }
+        background: linear-gradient(
+            to right,
+            var(--color-accent),
+            rgba(var(--color-accent-rgb), var(--opacity-border))
+        );
 
         @media (max-width: 900px) {
             position: relative;
@@ -312,196 +286,13 @@
         }
     }
 
-    li:hover .wire {
-        box-shadow: 0 0 6px rgba(var(--color-accent-rgb), var(--opacity-half));
-    }
-
-    /* Motion: a spark leaves the layer, runs along the wire drawing it, and the title catches fire
-     * as it passes underneath. Played once per strike; with reduced motion everything rests lit. */
-    @media (prefers-reduced-motion: no-preference) {
-        .callouts {
-            --run: 1.1s var(--ease-3) both;
-            /* The title starts where the wire has crossed the gap. */
-            --kindle: 0.9s var(--ease-3) 0.15s both;
+    /* One lap around the rim, measured at the light's head. */
+    @keyframes run {
+        from {
+            stroke-dashoffset: var(--tail);
         }
-
-        .wire::before {
-            transform: scaleX(0);
-        }
-
-        /* The spark: a white-hot head with a glowing trail behind it. */
-        .wire::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: var(--space-major);
-            height: 100%;
-            translate: -100% 0;
-            border-radius: var(--radius-full);
-            background: linear-gradient(
-                to right,
-                transparent,
-                var(--color-accent) 80%,
-                color-mix(
-                    in srgb,
-                    var(--color-sparkle) 60%,
-                    var(--color-accent)
-                )
-            );
-            filter: drop-shadow(
-                0 0 3px rgba(var(--color-accent-rgb), var(--opacity-half))
-            );
-            opacity: 0;
-        }
-
-        /* The colour runs into the title like secret ink in a magic book: it waits a little faded,
-         * then a glinting edge sweeps left to right, leaving the accent behind it and a fine
-         * twinkling dust along it. */
-        .callouts .name {
-            display: block;
-            position: relative;
-            /* The sweep spans the words, not the whole column. */
-            width: fit-content;
-            background: linear-gradient(
-                    to right,
-                    var(--color-accent-text) 44%,
-                    var(--color-sparkle) 48%,
-                    rgba(var(--color-text-rgb), var(--opacity-text-muted)) 54%
-                )
-                100% 0 / 220% 100% no-repeat;
-            background-clip: text;
-            color: transparent;
-
-            /* The dust: three sparse speck grids of co-prime sizes read as random glitter,
-             * shown only in a soft band that rides on the sweep's edge, twinkling on the
-             * way, each speck with a faint glint. */
-            &::after {
-                content: '';
-                position: absolute;
-                inset: -0.3em 0;
-                pointer-events: none;
-                --glint: drop-shadow(
-                    0 0 2px
-                        color-mix(
-                            in srgb,
-                            var(--color-sparkle) 50%,
-                            transparent
-                        )
-                );
-                opacity: 0;
-                filter: var(--glint);
-                background:
-                    radial-gradient(
-                            circle at 30% 40%,
-                            var(--color-sparkle) 0 0.6px,
-                            transparent 1.1px
-                        )
-                        0 0 / 17px 13px,
-                    radial-gradient(
-                            circle at 70% 25%,
-                            var(--color-accent-text) 0 0.5px,
-                            transparent 1px
-                        )
-                        0 0 / 23px 19px,
-                    radial-gradient(
-                            circle at 45% 75%,
-                            var(--color-sparkle) 0 0.7px,
-                            transparent 1.2px
-                        )
-                        0 0 / 29px 11px;
-                mask: linear-gradient(
-                        to right,
-                        transparent,
-                        black 40% 60%,
-                        transparent
-                    ) -36%
-                    0 / 30% 100% no-repeat;
-            }
-        }
-
-        .kindled {
-            .wire::before {
-                animation: draw var(--run);
-            }
-
-            .wire::after {
-                animation: spark var(--run);
-            }
-
-            .name {
-                animation: kindle var(--kindle);
-
-                &::after {
-                    animation:
-                        dust var(--kindle),
-                        twinkle 0.3s steps(1) 3;
-                }
-            }
-        }
-    }
-
-    @keyframes draw {
         to {
-            transform: scaleX(1);
-        }
-    }
-
-    @keyframes spark {
-        0% {
-            left: 0;
-            opacity: 0;
-        }
-        10%,
-        80% {
-            opacity: 1;
-        }
-        100% {
-            left: 100%;
-            opacity: 0;
-        }
-    }
-
-    @keyframes kindle {
-        to {
-            background-position: 0 0;
-        }
-    }
-
-    /* The band's centre tracks the kindle edge, which runs from -10% to 110% of the title. */
-    @keyframes dust {
-        0% {
-            mask-position: -36% 0;
-            opacity: 0;
-        }
-        10%,
-        85% {
-            opacity: var(--opacity-half);
-        }
-        100% {
-            mask-position: 136% 0;
-            opacity: 0;
-        }
-    }
-
-    @keyframes twinkle {
-        0% {
-            background-position:
-                0 0,
-                0 0,
-                0 0;
-        }
-        33% {
-            background-position:
-                3px 2px,
-                -4px 3px,
-                5px -2px;
-        }
-        66% {
-            background-position:
-                -2px 4px,
-                2px -3px,
-                -5px 1px;
+            stroke-dashoffset: calc(var(--tail) - 100px);
         }
     }
 

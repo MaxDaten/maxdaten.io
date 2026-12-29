@@ -342,19 +342,24 @@ corner and a faint forge glow in the upper-right (radial light, not a surface).
 
 On the left, an isometric stack of three layers, one per service: a window with a button being
 clicked (product), the delivery loop, and equal building blocks with the middle one lit (platform).
-Every element of the drawing stands for something in the text beside it; nothing is confetti. Faces
-are three tones of Console Raised warmed with Forge Ember, edges are ember, and orange marks the one
-active part per layer.
+The slabs are frosted glass: what lies behind them shines through as a soft blur. Every element of
+the drawing stands for something in the text beside it; nothing is confetti. Faces are three tones
+of Console Raised warmed with Forge Ember, edges are ember, and orange marks the one active part per
+layer.
 
 On the right, the services are callouts, as in a technical drawing: a 2px wire leaves the corner of
 each layer, crosses the gap and becomes the rule under the service's title, with one or two
-sentences below. Pointing at a service slides its layer out of the stack and makes its wire glow.
-Below 900px the stack sits above the callouts; the wires can't reach it there, so each title carries
-its layer's glyph (pointer, loop, cube).
+sentences below. Pointing at a service carries its wire on around the edge of its layer, and a soft
+light runs slowly around the rim; the layer itself stays put. Below 900px the stack sits above the
+callouts; the wires can't reach it there, so each title carries its layer's glyph (pointer, loop,
+cube).
 
-When a wire crosses a scan line 60% down the viewport, a spark leaves the layer, draws the wire live
-and kindles the title as it passes. It plays once per strike, on the clock, and never scrubs. Under
-reduced motion everything rests lit.
+At first the drawing is a plain window seen from the front. On scroll the pointer presses its
+button, the camera turns into the isometric view and the window proves to be the top of a stack;
+then delivery and platform move down two dashed rails to their services. The open stack comes to
+rest in the middle of the screen. The turn is tied to the scroll and runs backwards too. It is the
+section's only scroll motion: wires and titles stay still. Under reduced motion the stack rests
+open.
 
 ## Do's and Don'ts
 
