@@ -315,6 +315,12 @@ Header links in Paper White, 32px apart (16px on phones, with 44px tap targets).
 Forge Orange with a soft text glow; the active link is Forge Orange with a 2px orange underline 4px
 below. Header and footer share the Forge Ember gradient wash and a 30% ember hairline.
 
+The logo is drawn, not typed: the name in Paper White, "io" in Signal Orange, and the lit cube of
+the platform layer as the dot. The cube stands on the baseline where it is half as wide, so its tip
+hangs a little below. Logo, links and language switcher share one baseline. On load a light runs
+over the name once and the cube drops into place; the name is readable throughout. The cube alone is
+the favicon; on home screens it sits on the page background.
+
 ### Callouts
 
 A 3px status-colored left rule over an 8% tint of the same hue, 8px corners, 16px padding, a 20px
