@@ -1,3 +1,4 @@
+import { YEARS_OF_EXPERIENCE } from '#lib/data/experience.js';
 import type { TranslationKeys } from './types';
 
 export const de: TranslationKeys = {
@@ -7,8 +8,7 @@ export const de: TranslationKeys = {
     'hero.headlineAccent': 'Systeme, die skalieren',
     'hero.subheadline':
         'Moderne Produktentwicklung, hands-on in Ihrem Team. Ich entwickle Ihr Produkt und die Plattform darunter. Das Wissen bleibt bei Ihnen.',
-    'hero.facts':
-        '15+ Jahre Erfahrung, vom eigenen Startup bis zu Systemen mit über 100 Mio. Requests am Tag. Hamburg & remote.',
+    'hero.facts': `${YEARS_OF_EXPERIENCE}+ Jahre Erfahrung, vom eigenen Startup bis zu Systemen mit über 100 Mio. Requests am Tag. Hamburg & remote.`,
     'hero.ctaBook': 'Gespräch buchen',
     'hero.ctaProjects': 'Projekte ansehen',
     'hero.abilityDescription': 'Ausgerollt in 700+ Fielmann-Filialen',

@@ -1,3 +1,4 @@
+import { YEARS_OF_EXPERIENCE } from '#lib/data/experience.js';
 import type { TranslationKeys } from './types';
 
 export const en: TranslationKeys = {
@@ -7,8 +8,7 @@ export const en: TranslationKeys = {
     'hero.headlineAccent': 'Systems that scale',
     'hero.subheadline':
         'Modern product engineering, hands-on in your team. I build your product and the platform under it, and the knowledge stays.',
-    'hero.facts':
-        '15+ years, from my own startup to systems with 100M+ requests a day. Hamburg & remote.',
+    'hero.facts': `${YEARS_OF_EXPERIENCE}+ years, from my own startup to systems with 100M+ requests a day. Hamburg & remote.`,
     'hero.ctaBook': 'Book a Call',
     'hero.ctaProjects': 'See my work',
     'hero.abilityDescription': 'Deployed to 700+ retail locations at Fielmann',

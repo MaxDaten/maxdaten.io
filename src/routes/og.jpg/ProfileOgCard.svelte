@@ -1,6 +1,8 @@
 <svelte:options css="injected" />
 
 <script lang="ts">
+    import { YEARS_OF_EXPERIENCE } from '#lib/data/experience.js';
+
     type Props = {
         badge?: string;
         headline?: string;
@@ -14,7 +16,7 @@
         badge = 'Available for 2026',
         headline = 'Products that ship',
         headlineAccent = 'Systems that scale',
-        sub = 'Full-stack product engineering with knowledge transfer built in — 15+ years from startup to 100M+ requests/day.',
+        sub = `Full-stack product engineering with knowledge transfer built in — ${YEARS_OF_EXPERIENCE}+ years from startup to 100M+ requests/day.`,
         brand = 'maxdaten.io',
         avatarUrl,
     }: Props = $props();

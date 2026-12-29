@@ -28,7 +28,7 @@
                         style="display: flex; justify-content: space-between; font-size: var(--raw-text-xs); color: #888; margin-bottom: var(--raw-space-8);"
                     >
                         <span>MAXDATEN.IO</span>
-                        <span style="color: var(--color-accent);">LVL 99</span>
+                        <span style="color: var(--color-accent);">LVL 17</span>
                     </div>
                     <div
                         style="width: 100%; aspect-ratio: 1/1; background: #000; border-radius: var(--raw-radius-sm); margin-bottom: var(--raw-space-16); border: 1px solid #333;"
