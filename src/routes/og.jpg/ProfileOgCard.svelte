@@ -13,7 +13,7 @@
     };
 
     let {
-        badge = 'Available for 2026',
+        badge = 'Available for new projects',
         headline = 'Products that ship',
         headlineAccent = 'Systems that scale',
         sub = `Full-stack product engineering with knowledge transfer built in — ${YEARS_OF_EXPERIENCE} years from startup to 100M+ requests/day.`,
@@ -55,7 +55,7 @@
                 <div class="card-name">Jan-Philip</div>
                 <!-- Explicit lines: the card runs past the image edge, so wrapped text gets clipped. -->
                 <div class="card-role">
-                    <div>Freelance Platform &</div>
+                    <div>Platform &</div>
                     <div>Product Engineer</div>
                 </div>
             </div>

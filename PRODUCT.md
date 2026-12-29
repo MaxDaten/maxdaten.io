@@ -17,9 +17,9 @@ web
 
 ## Product Purpose
 
-Personal site and blog of Jan-Philip Loos, Freelance Platform & Product Engineer in Hamburg. It
-exists to win engagements: success is a technical decision-maker booking a call (the author's
-calendar booking link). The blog and gems demonstrate depth and earn trust and inbound interest.
+Personal site and blog of Jan-Philip Loos, Platform & Product Engineer in Hamburg. It exists to win
+engagements: success is a technical decision-maker booking a call (the author's calendar booking
+link). The blog and gems demonstrate depth and earn trust and inbound interest.
 
 ## Positioning
 
@@ -51,7 +51,8 @@ calendar booking link). The blog and gems demonstrate depth and earn trust and i
 - Home page (pitch, services, selected work, recent posts), blog with series and tags, gems ("Gems
   of Precious Friends": recommended resources), author page, RSS, llms.txt, legal pages (Impressum,
   Datenschutz).
-- Job title is "Freelance Platform & Product Engineer" everywhere, in both languages.
+- Job title is "Platform & Product Engineer" everywhere, in both languages: employed since April
+  2026, and still available for consulting ("Available for new projects").
 - Services as currently named, in this order: Modern Product Engineering, Continuous Delivery,
   Platform Engineering.
 - German legal requirements (Impressum, Datenschutzerklärung); analytics are Plausible, which any

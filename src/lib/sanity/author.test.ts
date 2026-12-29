@@ -7,7 +7,7 @@ describe('toAuthor()', () => {
             toAuthor({
                 slug: 'jloos',
                 name: 'Jan-Philip Loos',
-                jobTitle: 'Freelance Platform & Product Engineer',
+                jobTitle: 'Platform & Product Engineer',
                 tagline: 'I build your product.',
                 bio: 'Bio.',
                 specialties: ['Nix & devenv'],
@@ -23,7 +23,7 @@ describe('toAuthor()', () => {
         ).toEqual({
             id: 'jloos',
             name: 'Jan-Philip Loos',
-            jobTitle: 'Freelance Platform & Product Engineer',
+            jobTitle: 'Platform & Product Engineer',
             tagline: 'I build your product.',
             bio: 'Bio.',
             specialties: ['Nix & devenv'],

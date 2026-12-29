@@ -1,7 +1,6 @@
 ---
 name: maxdaten.io
-description:
-    Dark, warm, precision-engineered personal site of a freelance platform & product engineer
+description: Dark, warm, precision-engineered personal site of a platform & product engineer
 colors:
     forge-orange: '#ff8000'
     forge-orange-hover: '#e67300'

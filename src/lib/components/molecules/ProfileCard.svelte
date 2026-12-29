@@ -44,7 +44,7 @@
         </div>
         <div class="card-name" data-holo-shield>JAN-PHILIP</div>
         <div class="card-role" data-holo-shield>
-            Freelance Platform & Product Engineer
+            Platform & Product Engineer
         </div>
         <!-- Shielded from the foil: the shimmer only glows faintly behind the ability text. -->
         <div class="ability-box" data-holo-shield>
@@ -145,7 +145,7 @@
     }
 
     .card-role {
-        /* 37 monospace characters on one line, down to the smallest readable size. */
+        /* One line of monospace, down to the smallest readable size. */
         font-size: clamp(var(--text-caption), 100cqi / 23, var(--text-small));
         color: var(--color-text);
     }

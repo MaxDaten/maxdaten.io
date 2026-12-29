@@ -161,7 +161,7 @@ test.describe('i18n — English home page (/en/)', () => {
         const keywords = await page
             .locator('meta[name="keywords"]')
             .getAttribute('content');
-        expect(keywords).toContain('Freelance Platform & Product Engineer');
+        expect(keywords).toContain('Platform & Product Engineer');
         expect(keywords).not.toContain('Technical Product Advisor');
     });
 

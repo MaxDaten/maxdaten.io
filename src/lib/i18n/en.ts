@@ -66,5 +66,5 @@ export const en: TranslationKeys = {
     'meta.ogImageAlt':
         'Jan-Philip Loos - Products that ship. Systems that scale.',
     'meta.keywords':
-        'Jan-Philip Loos, Freelance Platform & Product Engineer, Full-Stack Product Engineering, Kubernetes at Scale, Multi-Cloud Architecture, GitOps, Software Architecture, Knowledge Transfer, Freelance Consultant, Hamburg Developer, Platform Engineering, Developer Experience, System Architecture, Product Engineering, Enterprise Deployments',
+        'Jan-Philip Loos, Platform & Product Engineer, Full-Stack Product Engineering, Kubernetes at Scale, Multi-Cloud Architecture, GitOps, Software Architecture, Knowledge Transfer, Freelance Consultant, Hamburg Developer, Platform Engineering, Developer Experience, System Architecture, Product Engineering, Enterprise Deployments',
 };
