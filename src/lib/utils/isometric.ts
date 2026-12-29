@@ -90,10 +90,16 @@ export function box(
     ];
 }
 
-/** SVG transform that lays flat artwork on the plane at height z; its x axis follows t. */
+/**
+ * SVG transform that lays flat artwork on the plane at height z; its x axis follows t.
+ *
+ * That axis is a hair longer. Safari takes two axes of the same length for a plain zoom, even when
+ * they are not at right angles, and then draws strokes at one even width instead of tilting them.
+ */
 export function lay(z: number, scale = 1, camera = ISOMETRIC): string {
     const axes = [camera.t.x, camera.t.y, camera.w.x, camera.w.y].map(
-        (part) => Math.round(part * scale * 1000) / 1000
+        (part, index) =>
+            (Math.round(part * scale * 1000) + (index === 0 ? 1 : 0)) / 1000
     );
     return `matrix(${axes.join(' ')} 0 ${round(-z * camera.z)})`;
 }
