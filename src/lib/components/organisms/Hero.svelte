@@ -44,7 +44,10 @@
                     {t(locale, 'hero.ctaProjects')}
                 </Button>
             </div>
-            <p class="facts">{t(locale, 'hero.facts')}</p>
+            <div class="proof">
+                <p class="facts">{t(locale, 'hero.facts')}</p>
+                <p class="tools">Kubernetes · GitOps · Nix · devenv</p>
+            </div>
         </div>
 
         <!-- Right Column: Trading Card -->
@@ -133,6 +136,12 @@
         gap: var(--space-tight);
     }
 
+    .proof {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-inline);
+    }
+
     .facts {
         font-size: var(--text-ui);
         line-height: var(--text-body-leading);
@@ -140,6 +149,14 @@
         margin: 0;
         max-width: 48ch;
         text-wrap: pretty;
+    }
+
+    .tools {
+        font-family: var(--font--mono), monospace;
+        font-size: var(--text-small);
+        line-height: var(--text-body-leading);
+        color: var(--color-text-dim);
+        margin: 0;
     }
 
     .card-column {
