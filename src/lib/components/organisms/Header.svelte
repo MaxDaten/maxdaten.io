@@ -72,20 +72,20 @@
 
         .container {
             display: flex;
-            align-items: center;
+            /* The links stand on the same line as the letters of the logo. */
+            align-items: baseline;
             gap: var(--space-group);
         }
 
         .logo {
-            flex: 1 1 50%;
-            min-width: 100px;
-            max-width: 300px;
+            flex: none;
+            padding-block: var(--space-inline);
         }
 
         .links {
-            flex: 1 1 50%;
+            flex: 1;
             display: flex;
-            align-items: center;
+            align-items: baseline;
             justify-content: flex-end;
             gap: var(--space-group);
 
@@ -120,6 +120,7 @@
 
         .rss {
             display: flex;
+            align-self: center;
         }
 
         @media (max-width: 767px) {
@@ -127,10 +128,6 @@
 
             .container {
                 gap: var(--space-stack);
-            }
-
-            .logo {
-                min-width: auto;
             }
 
             /* Too narrow for every link at 320px; the footer carries the same feed link */
@@ -146,6 +143,13 @@
                     display: flex;
                     align-items: center;
                 }
+            }
+        }
+
+        /* The logo gets smaller here too, so the language switcher stays on screen. */
+        @media (max-width: 359px) {
+            .container {
+                gap: var(--space-inline);
             }
         }
     }

@@ -261,6 +261,39 @@ test.describe('services drawing', () => {
     });
 });
 
+for (const width of [320, 344, 360, 390, 1280]) {
+    test(`logo and navigation share a baseline at ${width}px`, async ({
+        page,
+    }) => {
+        await page.setViewportSize({ width, height: 800 });
+        await page.goto('/en');
+        await page.evaluate(() => document.fonts.ready);
+        const { logo, links } = await page.evaluate(() => {
+            const svg =
+                document.querySelector<SVGSVGElement>('header svg.logo');
+            const baseline = (link: Element) => {
+                // An empty inline block rests on the baseline of the text it follows.
+                const probe = document.createElement('span');
+                probe.style.display = 'inline-block';
+                const text = document.createElement('span');
+                text.append(...link.childNodes, probe);
+                link.append(text);
+                return probe.getBoundingClientRect().bottom;
+            };
+            return {
+                logo: new DOMPoint(0, 0).matrixTransform(svg!.getScreenCTM()!)
+                    .y,
+                links: [...document.querySelectorAll('header .links a')]
+                    .filter((link) => link.textContent?.trim())
+                    .map(baseline),
+            };
+        });
+        expect(links).toHaveLength(4);
+        for (const link of links) expect(Math.abs(link - logo)).toBeLessThan(1);
+        expect(await offscreenControls(page)).toEqual([]);
+    });
+}
+
 test('text scales with the browser default font size', async ({ page }) => {
     // A reader who raises the default font size from 16px to 20px expects 25% larger text.
     const cdp = await page.context().newCDPSession(page);
