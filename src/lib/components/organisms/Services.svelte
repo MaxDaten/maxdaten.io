@@ -266,11 +266,11 @@
         }
     }
 
-    /* From the layer's corner, across the gap, along the whole title. */
+    /* Underlines the title; the drawing's leader carries it on to the layer. */
     .wire {
         position: absolute;
         top: calc(var(--title) - var(--wire) / 2);
-        left: calc(-67 * var(--unit));
+        left: 0;
         right: 0;
         height: var(--wire);
         background: linear-gradient(

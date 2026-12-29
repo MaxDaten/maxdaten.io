@@ -220,31 +220,44 @@ test.describe('services drawing', () => {
         await expect.poll(() => drawing(page)).toEqual(open);
     });
 
-    test('wires each service to the middle of its layer', async ({ page }) => {
+    test('wires a service to its layer once the two are level', async ({
+        page,
+    }) => {
+        await page.emulateMedia({ reducedMotion: 'no-preference' });
         await page.goto('/');
+        // How far each leader reaches from its wire towards the drawing, and how far it would have
+        // to reach for the side of its slab.
+        const leaders = () =>
+            page.$$eval('#services .leader', (paths) =>
+                paths.map((path, index) => {
+                    const box = path.getBoundingClientRect();
+                    const wire = document
+                        .querySelectorAll('.wire')
+                        [index].getBoundingClientRect();
+                    const slab = document
+                        .querySelectorAll('#services .product polygon.base')[1]
+                        .getBoundingClientRect();
+                    const level = Math.abs(
+                        box.top + box.height / 2 - wire.top - wire.height / 2
+                    );
+                    return {
+                        straight: level <= 1 && box.height <= 2,
+                        joined: Math.abs(box.right - wire.left) <= 1,
+                        short: Math.abs(Math.round(box.left - slab.right)),
+                    };
+                })
+            );
+        const wired = { straight: true, joined: true, short: 0 };
+        const waiting = { straight: true, joined: true, short: 67 };
+
+        await scrollDrawingTo(page, 610);
+        await expect.poll(leaders).toEqual([wired, waiting, waiting]);
+        const delivery = page.locator('#services .layer.delivery');
         await scrollDrawingTo(page, 100);
-        await expect.poll(() => drawing(page)).toEqual(open);
-        const offsets = await page.$$eval('#services .wire', (wires) =>
-            ['product', 'delivery', 'platform'].map((layer, index) => {
-                const slab = [
-                    ...document.querySelectorAll(
-                        `#services .layer.${layer} polygon.base`
-                    ),
-                ].map((face) => face.getBoundingClientRect());
-                const top = Math.min(...slab.map((box) => box.top));
-                const bottom = Math.max(...slab.map((box) => box.bottom));
-                const right = Math.max(...slab.map((box) => box.right));
-                const wire = wires[index].getBoundingClientRect();
-                return {
-                    x: wire.left - right,
-                    y: wire.top + wire.height / 2 - (top + bottom) / 2,
-                };
-            })
-        );
-        for (const { x, y } of offsets) {
-            expect(Math.abs(x)).toBeLessThanOrEqual(2);
-            expect(Math.abs(y)).toBeLessThanOrEqual(2);
-        }
+        // The rim lights up for one lap as they meet, then rests.
+        await expect(delivery).toHaveClass(/landing/);
+        await expect.poll(leaders).toEqual([wired, wired, wired]);
+        await expect(delivery).not.toHaveClass(/landing/);
     });
 });
 

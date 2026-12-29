@@ -355,11 +355,13 @@ callouts; the wires can't reach it there, so each title carries its layer's glyp
 cube).
 
 At first the drawing is a plain window seen from the front. On scroll the pointer presses its
-button, the camera turns into the isometric view and the window proves to be the top of a stack;
-then delivery and platform move down two dashed rails to their services. The open stack comes to
-rest in the middle of the screen. The turn is tied to the scroll and runs backwards too. It is the
-section's only scroll motion: wires and titles stay still. Under reduced motion the stack rests
-open.
+button, the camera turns into the isometric view and the window proves to be the top of a stack; the
+layers part evenly until each reaches its service. Every phase is a finished picture: the foot of
+the stack stays near the bottom of the screen, dashed rails run only between the layers, and wires
+are always straight. A wire underlines its title and reaches across to its layer once the two are
+level; the product's does from the start. As a layer arrives, a soft light runs once around its rim.
+The turn is tied to the scroll and runs backwards too. It is the section's only scroll motion:
+titles and texts stay still. Under reduced motion the stack rests open.
 
 ## Do's and Don'ts
 
