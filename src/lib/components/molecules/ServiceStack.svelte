@@ -43,13 +43,11 @@
         damping: 0.9,
         precision: 0.0005,
     });
-    const between = (from: number, to: number) => {
-        const x = Math.min(
-            1,
-            Math.max(0, (progress.current - from) / (to - from))
-        );
-        return x * x * (3 - 2 * x);
-    };
+    const clamp = (x: number) => Math.min(1, Math.max(0, x));
+    const ease = (x: number) => clamp(x) ** 2 * (3 - 2 * clamp(x));
+    const share = (from: number, to: number) =>
+        clamp((progress.current - from) / (to - from));
+    const between = (from: number, to: number) => ease(share(from, to));
 
     let drawing: HTMLElement;
     $effect(() => {
@@ -100,9 +98,13 @@
         project(-SIZE / 2, SIZE / 2, THICKNESS).y -
             project(-depth / 2, SIZE / 2, THICKNESS, camera).y
     );
-    const drop = (open: number) => CLOSED + (STEP - CLOSED) * open;
-    const deliveryY = $derived(productY + drop(between(0.5, 0.82)) * camera.z);
-    const platformY = $derived(deliveryY + drop(between(0.68, 1)) * camera.z);
+    // The layers part evenly and at the pace of the scroll, so that the foot of the stack stays near
+    // the bottom of the screen and leaves no hole on the way.
+    const gap = $derived(
+        (CLOSED + (STEP - CLOSED) * share(0.12, 1)) * camera.z
+    );
+    const deliveryY = $derived(productY + gap);
+    const platformY = $derived(deliveryY + gap);
 
     // The slab's silhouette in shares of the drawing, to cut the glass to its shape.
     const outline = (y: number) => {
@@ -149,8 +151,46 @@
             project((side * depth) / 2, (side * SIZE) / 2, 0, camera)
         )
     );
+
+    // Leaders carry the wire under a service's title on to its layer, always level. The product is
+    // in place from the start and its leader ends at the slab's edge; the others reach out as their
+    // layer draws level.
+    const WIRE = 214; // where the wires beside the drawing begin
+    const leaders = $derived.by(() => {
+        const far = project(-depth / 2, SIZE / 2, THICKNESS, camera);
+        const side = project(depth / 2, SIZE / 2, THICKNESS, camera);
+        const below = side.y + productY + THICKNESS / 2;
+        const edge =
+            side.x - (Math.max(0, below) * (side.x - far.x)) / (side.y - far.y);
+        const reached = (index: number, y: number) =>
+            WIRE - (WIRE - side.x) * ease(1 - (index * STEP - y) / 48);
+        return [edge, reached(1, deliveryY), reached(2, platformY)].map(
+            (from, index) => `M${from} ${index * STEP - THICKNESS / 2}H${WIRE}`
+        );
+    });
+
+    // As a layer meets its wire, a light runs once around the rim. The platform's follows the
+    // delivery's, which arrives at the same time.
+    const LAP = 1800;
+    const productLanded = $derived(turn > 0.99);
+    const deliveryLanded = $derived(STEP - deliveryY < 2);
+    const platformLanded = $derived(2 * STEP - platformY < 2);
+    const landing = $state([false, false, false]);
+    [() => productLanded, () => deliveryLanded, () => platformLanded].forEach(
+        (landed, index) => {
+            let before = true; // rendered open: nothing lands on arrival
+            $effect(() => {
+                if (landed() && !before) {
+                    landing[index] = true;
+                    setTimeout(() => (landing[index] = false), LAP * 1.25);
+                }
+                before = landed();
+            });
+        }
+    );
+
     const pointer = $derived(
-        project(36 * fit + 22 * reach, 34 * fit + 26 * reach, 34, camera)
+        project(36 * fit + 34 * reach, 34 * fit - 14 * reach, 34, camera)
     );
 </script>
 
@@ -178,12 +218,16 @@
 {/snippet}
 
 <!-- A frosted slab, blurring everything drawn before it, and what stands on it. -->
-{#snippet layer(name: string, y: number, artwork: Snippet)}
+{#snippet layer(name: string, y: number, artwork: Snippet, lands: boolean)}
     {#if turn > 0}
         <div class="glass" style:clip-path={outline(y)}></div>
     {/if}
     <svg viewBox="{-WIDTH / 2} {-TOP} {WIDTH} {HEIGHT}">
-        <g class="layer {name}" transform="translate(0 {y})">
+        <g
+            class="layer {name}"
+            class:landing={lands}
+            transform="translate(0 {y})"
+        >
             {@render base()}
             {@render artwork()}
         </g>
@@ -247,25 +291,29 @@
     bind:this={drawing}
     class="drawing"
     style:--frost={grown}
+    style:--lap="{LAP}ms"
     aria-hidden="true"
 >
-    <!-- The rails the layers move on; the wires beside the drawing end here. -->
+    <!-- The rails between the layers, and the leaders to the wires beside the drawing. -->
     <svg viewBox="{-WIDTH / 2} {-TOP} {WIDTH} {HEIGHT}">
         <linearGradient id="glass-sheen" x1="0" y1="0" x2="0.7" y2="1">
             <stop class="bright" />
             <stop class="faint" offset="1" />
         </linearGradient>
         {#each corners as { x, y } (x)}
-            <path class="rail" d="M{x} {productY + y}V{2 * STEP}" />
+            <path class="rail" d="M{x} {productY + y}V{platformY + y}" />
+        {/each}
+        {#each leaders as d, index (index)}
+            <path class="leader" {d} />
         {/each}
     </svg>
 
     <!-- Bottom layer first. Seen from above the product covers everything below it. -->
     {#if turn > 0}
-        {@render layer('platform', platformY, platform)}
-        {@render layer('delivery', deliveryY, delivery)}
+        {@render layer('platform', platformY, platform, landing[2])}
+        {@render layer('delivery', deliveryY, delivery, landing[1])}
     {/if}
-    {@render layer('product', productY, product)}
+    {@render layer('product', productY, product, landing[0])}
 </div>
 
 <style>
@@ -356,6 +404,15 @@
         transition: opacity 0.6s ease-out;
     }
 
+    @media (prefers-reduced-motion: no-preference) {
+        .landing .light {
+            animation: lap var(--lap) ease-in-out;
+        }
+        .landing.platform .light {
+            animation-delay: 0.2s;
+        }
+    }
+
     .top {
         fill: color-mix(in srgb, var(--color-text) 6%, var(--material));
     }
@@ -443,10 +500,37 @@
         }
     }
 
+    .leader {
+        fill: none;
+        stroke: var(--color-accent);
+        stroke-width: 2;
+
+        /* The services stand below the drawing there. */
+        @media (max-width: 900px) {
+            display: none;
+        }
+    }
+
     .rail {
         fill: none;
         stroke: rgba(var(--color-accent-rgb), var(--opacity-half));
         stroke-width: 1.5;
         stroke-dasharray: 5 6;
+    }
+
+    /* Leaves from the corner the wire meets and is gone when it returns there. */
+    @keyframes lap {
+        from {
+            stroke-dashoffset: var(--tail);
+            opacity: 0;
+        }
+        20%,
+        70% {
+            opacity: 1;
+        }
+        to {
+            stroke-dashoffset: calc(var(--tail) - 100px);
+            opacity: 0;
+        }
     }
 </style>
