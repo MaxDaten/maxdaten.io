@@ -16,7 +16,7 @@
         badge = 'Available for 2026',
         headline = 'Products that ship',
         headlineAccent = 'Systems that scale',
-        sub = `Full-stack product engineering with knowledge transfer built in — ${YEARS_OF_EXPERIENCE}+ years from startup to 100M+ requests/day.`,
+        sub = `Full-stack product engineering with knowledge transfer built in — ${YEARS_OF_EXPERIENCE} years from startup to 100M+ requests/day.`,
         brand = 'maxdaten.io',
         avatarUrl,
     }: Props = $props();

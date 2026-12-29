@@ -16,7 +16,7 @@
     <div class="trading-card" lang="en">
         <div class="card-header" data-holo-shield>
             <span class="card-title">MAXDATEN.IO</span>
-            <!-- One level per year of experience. -->
+            <!-- One level per year in IT. -->
             <span class="card-level">LVL {YEARS_OF_EXPERIENCE}</span>
         </div>
         <div class="avatar-container">

@@ -1,2 +1,2 @@
-/** Full years as a software developer; the first developer job began in 2009. */
-export const YEARS_OF_EXPERIENCE = 17;
+/** Years in IT, counted from the first job in 2006 (administration; as a developer since 2009). */
+export const YEARS_OF_EXPERIENCE = 20;
