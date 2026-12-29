@@ -19,7 +19,22 @@ describe('isometric', () => {
     });
 
     it('lays artwork on the same axes as project()', () => {
-        expect(lay(20)).toBe('matrix(0.866 -0.5 0.866 0.5 0 -20)');
+        expect(lay(20)).toBe('matrix(0.867 -0.5 0.866 0.5 0 -20)');
+    });
+
+    it('never lays artwork on two axes of the same length', () => {
+        // Safari would draw its strokes flat, see lay().
+        for (let step = 0; step <= 1000; step++) {
+            for (const scale of [0.8, 1, 1.25]) {
+                const [a, b, c, d] = lay(0, scale, turned(step / 1000))
+                    .slice('matrix('.length)
+                    .split(' ')
+                    .map(Number);
+                expect(Math.hypot(a, b) - Math.hypot(c, d)).toBeGreaterThan(
+                    0.0003
+                );
+            }
+        }
     });
 
     it('turns from a flat view into the isometric one', () => {
