@@ -1,6 +1,7 @@
 <script lang="ts">
     import HoloCard from '#lib/components/molecules/HoloCard.svelte';
     import MeSrc from '#lib/assets/images/authors/jloos-v2.jpeg?enhanced';
+    import { YEARS_OF_EXPERIENCE } from '#lib/data/experience.js';
     import { getContext } from 'svelte';
     import { t, type Locale } from '#lib/i18n/index.js';
 
@@ -15,7 +16,8 @@
     <div class="trading-card" lang="en">
         <div class="card-header" data-holo-shield>
             <span class="card-title">MAXDATEN.IO</span>
-            <span class="card-level">LVL 99</span>
+            <!-- One level per year of experience. -->
+            <span class="card-level">LVL {YEARS_OF_EXPERIENCE}</span>
         </div>
         <div class="avatar-container">
             <!-- Largest element above the fold (LCP): fetch it first. -->

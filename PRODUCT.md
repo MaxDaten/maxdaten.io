@@ -67,7 +67,7 @@ calendar booking link). The blog and gems demonstrate depth and earn trust and i
 
 ## Evidence on Hand
 
-- 15+ years in product development, platform architecture and tech leadership.
+- 17+ years in product development, platform architecture and tech leadership.
 - Klingel Gruppe (e-commerce): platform and delivery at 100M+ requests a day, 20M product updates
   daily without incidents. May be named.
 - Fielmann: technical PM, together with the rollout manager, for an optometric measurement product
