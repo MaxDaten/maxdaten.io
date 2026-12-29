@@ -326,10 +326,20 @@
         );
         --edge: color-mix(in srgb, var(--color-accent) 40%, var(--material));
 
+        --clear: var(--frost);
+
         position: relative;
         width: calc(300rem / 18);
         max-width: 100%;
         aspect-ratio: 300 / 588;
+    }
+
+    /* Asked for as `reduce`, never as `not reduce`: Safari doesn't know this
+       query, and to CSS the opposite of an unknown query is false as well. */
+    @media (prefers-reduced-transparency: reduce) {
+        .drawing {
+            --clear: 0;
+        }
     }
 
     svg,
@@ -364,19 +374,17 @@
     /* How much of what lies behind shines through. */
     @supports (backdrop-filter: blur(1px)) or
         (-webkit-backdrop-filter: blur(1px)) {
-        @media not (prefers-reduced-transparency: reduce) {
-            .base {
-                fill-opacity: calc(1 - 0.3 * var(--frost));
-            }
-            .base.top {
-                fill-opacity: calc(1 - 0.55 * var(--frost));
-            }
-            .sheen {
-                opacity: var(--frost);
-            }
-            .product .part {
-                fill-opacity: calc(1 - 0.35 * var(--frost));
-            }
+        .base {
+            fill-opacity: calc(1 - 0.3 * var(--clear));
+        }
+        .base.top {
+            fill-opacity: calc(1 - 0.55 * var(--clear));
+        }
+        .sheen {
+            opacity: var(--clear);
+        }
+        .product .part {
+            fill-opacity: calc(1 - 0.35 * var(--clear));
         }
     }
 

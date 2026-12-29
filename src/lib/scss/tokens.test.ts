@@ -88,6 +88,13 @@ describe('design tokens', () => {
         expect(files.flatMap((path) => matches(path, all))).toEqual([]);
     });
 
+    it('styles never depend on the opposite of a user preference', () => {
+        // `not (prefers-…)` is false in a browser that doesn't know the preference, so the default
+        // look goes missing there: Safari has no prefers-reduced-transparency.
+        const negated = /\bnot\s+\(\s*prefers-/;
+        expect(files.flatMap((path) => matches(path, negated))).toEqual([]);
+    });
+
     it('every var() names a custom property that is defined somewhere', () => {
         // Definitions: declarations in CSS and style blocks, and style:--name directives in markup.
         const defined = new Set(
