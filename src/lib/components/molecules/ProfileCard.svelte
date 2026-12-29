@@ -13,7 +13,7 @@
 <!-- The card face is English on both home pages; only the ability description is translated. -->
 <HoloCard>
     <div class="trading-card" lang="en">
-        <div class="card-header">
+        <div class="card-header" data-holo-shield>
             <span class="card-title">MAXDATEN.IO</span>
             <span class="card-level">LVL 99</span>
         </div>
@@ -40,8 +40,10 @@
                 />
             </div>
         </div>
-        <div class="card-name">JAN-PHILIP</div>
-        <div class="card-role">Freelance Platform & Product Engineer</div>
+        <div class="card-name" data-holo-shield>JAN-PHILIP</div>
+        <div class="card-role" data-holo-shield>
+            Freelance Platform & Product Engineer
+        </div>
         <!-- Shielded from the foil: the shimmer only glows faintly behind the ability text. -->
         <div class="ability-box" data-holo-shield>
             <div class="ability-header">
@@ -52,7 +54,9 @@
                 {t(locale, 'hero.abilityDescription')}
             </p>
         </div>
-        <div class="card-footer">#001 &middot; HAMBURG, DE</div>
+        <div class="card-footer" data-holo-shield>
+            <span class="card-edition">#001 &middot; HAMBURG, DE</span>
+        </div>
     </div>
 </HoloCard>
 
@@ -66,6 +70,21 @@
         /* Follows its container; the text keeps its size and the portrait gives way. */
         width: 100cqi;
         aspect-ratio: 5 / 7;
+    }
+
+    /* Printed on top of the foil, so a flash never washes the text out. */
+    .card-title,
+    .card-name,
+    .card-role {
+        text-shadow: var(--holo-text-halo);
+    }
+
+    /* Muted and accent text needs more than a halo: a matt plate, barely seen until the foil lights up. */
+    .card-level,
+    .card-edition {
+        padding: 0 var(--space-inline);
+        border-radius: var(--radius-tag);
+        background: var(--holo-plate);
     }
 
     .card-header {
@@ -84,6 +103,8 @@
     }
 
     .card-level {
+        /* The plate reaches past the text, which stays flush with the portrait. */
+        margin-right: calc(-1 * var(--space-inline));
         color: var(--color-accent);
     }
 

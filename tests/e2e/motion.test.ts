@@ -75,6 +75,45 @@ test.describe('holo card follows the input, not the width', () => {
     });
 });
 
+test.describe('holo card reflects the light', () => {
+    const flash = (page: import('@playwright/test').Page) =>
+        page
+            .locator('.flash-layer')
+            .evaluate((layer) => Number(getComputedStyle(layer).opacity));
+
+    test('only at the right angles, and never at rest', async ({ page }) => {
+        await page.goto('/en', { waitUntil: 'networkidle' });
+        const { x, y, width, height } = (await page
+            .locator('.holo-scene')
+            .boundingBox())!;
+        const tiltToward = (across: number) =>
+            page.mouse.move(x + width * across, y + height / 2);
+
+        expect(await flash(page)).toBeLessThan(0.02);
+        for (const side of [0.21, 0.84]) {
+            await tiltToward(side);
+            await expect.poll(() => flash(page)).toBeGreaterThan(0.5);
+            await tiltToward(0.5);
+            await expect.poll(() => flash(page)).toBeLessThan(0.05);
+        }
+        await tiltToward(0.21);
+        await expect.poll(() => flash(page)).toBeGreaterThan(0.5);
+        await page.mouse.move(0, 0);
+        await expect.poll(() => flash(page)).toBeLessThan(0.02);
+    });
+
+    test.describe('under reduced motion', () => {
+        test.use({ reducedMotion: 'reduce' });
+
+        test('stays still and dark', async ({ page }) => {
+            await page.goto('/en', { waitUntil: 'networkidle' });
+            await page.locator('.holo-scene').hover();
+            await expect(page.locator('.holo-card')).toHaveClass(/static-mode/);
+            await expect(page.locator('.flash-layer')).toBeHidden();
+        });
+    });
+});
+
 test.describe('smooth scrolling', () => {
     const scrollBehavior = (page: import('@playwright/test').Page) =>
         page.evaluate(
