@@ -125,13 +125,11 @@ describe('i18n', () => {
 
     describe('heroSummary()', () => {
         it.each(['de', 'en'] as const)(
-            'is the first subheadline paragraph as plain text (%s)',
+            'is plain text that fits a search result (%s)',
             (locale) => {
                 const summary = heroSummary(locale);
                 expect(summary).not.toMatch(/[<>]/);
-                expect(t(locale, 'hero.subheadline')).toMatch(
-                    new RegExp(`^${RegExp.escape(summary)}<br><br>`)
-                );
+                expect(summary.length).toBeLessThanOrEqual(155);
             }
         );
     });

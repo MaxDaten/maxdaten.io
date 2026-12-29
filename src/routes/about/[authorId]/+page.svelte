@@ -4,6 +4,7 @@
     import Tag from '#lib/components/atoms/Tag.svelte';
     import Button from '#lib/components/atoms/Button.svelte';
     import CalendarIcon from '#lib/icons/calendar.svelte';
+    import { BOOKING_URL } from '#lib/utils/booking.js';
 
     let { data }: PageProps = $props();
     const author = $derived(data.author);
@@ -27,7 +28,7 @@
                     size="medium"
                     style="solid"
                     color="primary"
-                    href="https://calendar.app.google/KhVdEThcwSEBCjat5"
+                    href={BOOKING_URL}
                 >
                     {#snippet icon()}
                         <CalendarIcon />

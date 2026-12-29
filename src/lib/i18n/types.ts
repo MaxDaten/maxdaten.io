@@ -6,10 +6,10 @@ export interface TranslationKeys {
     'hero.headline': string;
     'hero.headlineAccent': string;
     'hero.subheadline': string;
+    'hero.facts': string;
     'hero.ctaBook': string;
     'hero.ctaProjects': string;
     'hero.abilityDescription': string;
-    'hero.techTag5': string;
 
     // Navigation
     'nav.blog': string;
@@ -30,7 +30,6 @@ export interface TranslationKeys {
 
     // Recent Posts
     'recentPosts.title': string;
-    'recentPosts.description': string;
     'recentPosts.viewMore': string;
 
     // Services and selected results (home page)
@@ -43,10 +42,15 @@ export interface TranslationKeys {
     'services.product.title': string;
     'services.product.text': string;
     'results.title': string;
-    'results.description': string;
-    'results.klingel': string;
-    'results.fielmann': string;
-    'results.papego': string;
+    'results.klingel.title': string;
+    'results.klingel.text': string;
+    'results.fielmann.title': string;
+    'results.fielmann.text': string;
+    'results.papego.title': string;
+    'results.papego.text': string;
+
+    // Closing call to action (home page)
+    'closing.title': string;
 
     // Meta / SEO
     'meta.title': string;

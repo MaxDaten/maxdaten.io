@@ -79,11 +79,15 @@
         function handleScroll() {
             if (!sceneElement) return;
 
-            // Use scroll position: 0 at top of page, increases as user scrolls down
-            const maxScroll = 400; // Full tilt range over 400px of scroll
-            const scrollProgress = Math.min(window.scrollY / maxScroll, 1);
+            // The card's way through the viewport: 0 as it enters at the bottom, 1 as it leaves
+            // at the top, wherever on the page it sits.
+            const { top, height } = sceneElement.getBoundingClientRect();
+            const scrollProgress = Math.min(
+                Math.max((innerHeight - top) / (innerHeight + height), 0),
+                1
+            );
 
-            // Map progress to tilt: -10deg (not scrolled) to +10deg (scrolled)
+            // Map progress to tilt: -10deg (entering) to +10deg (leaving)
             const tiltY = -10 + scrollProgress * 20;
 
             // Border angle follows tilt direction (roughly 10x tiltY)
@@ -101,7 +105,7 @@
             const glareX = 40 + scrollProgress * 20;
             const glareY = 35 + scrollProgress * 15;
 
-            // Translate: -1.5% at top, 0% at max scroll
+            // Translate: -1.5% entering, 0% leaving
             const translateX = -1.5 + scrollProgress * 1.5;
 
             setSpringConfig(springScroll);

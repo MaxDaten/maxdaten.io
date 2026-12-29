@@ -92,6 +92,64 @@ for (const width of [920, 1000, 1100, 1280]) {
     });
 }
 
+for (const path of ['/', '/en']) {
+    test.describe(`hero on a phone (${path})`, () => {
+        test.use({ viewport: { width: 390, height: 664 } });
+
+        test('shows headline and call to action before scrolling', async ({
+            page,
+        }) => {
+            await page.goto(path);
+            await expect(page.locator('.headline')).toBeInViewport({
+                ratio: 1,
+            });
+            await expect(page.locator('.ctas a').first()).toBeInViewport({
+                ratio: 1,
+            });
+        });
+
+        test('keeps each headline sentence on one line', async ({ page }) => {
+            await page.goto(path);
+            const lines = await page.locator('.headline').evaluate((el) => {
+                const { height } = el.getBoundingClientRect();
+                return Math.round(
+                    height / parseFloat(getComputedStyle(el).lineHeight)
+                );
+            });
+            expect(lines).toBe(2);
+        });
+    });
+}
+
+test.describe('services drawing', () => {
+    test.use({ viewport: { width: 1280, height: 900 } });
+
+    test('wires each service to the middle of its layer', async ({ page }) => {
+        await page.goto('/');
+        const offsets = await page.$$eval('#services .wire', (wires) =>
+            ['product', 'delivery', 'platform'].map((layer, index) => {
+                const slab = [
+                    ...document.querySelectorAll(
+                        `#services .layer.${layer} > polygon.base`
+                    ),
+                ].map((face) => face.getBoundingClientRect());
+                const top = Math.min(...slab.map((box) => box.top));
+                const bottom = Math.max(...slab.map((box) => box.bottom));
+                const right = Math.max(...slab.map((box) => box.right));
+                const wire = wires[index].getBoundingClientRect();
+                return {
+                    x: wire.left - right,
+                    y: wire.top + wire.height / 2 - (top + bottom) / 2,
+                };
+            })
+        );
+        for (const { x, y } of offsets) {
+            expect(Math.abs(x)).toBeLessThanOrEqual(2);
+            expect(Math.abs(y)).toBeLessThanOrEqual(2);
+        }
+    });
+});
+
 test('text scales with the browser default font size', async ({ page }) => {
     // A reader who raises the default font size from 16px to 20px expects 25% larger text.
     const cdp = await page.context().newCDPSession(page);

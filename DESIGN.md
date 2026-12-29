@@ -21,15 +21,24 @@ colors:
     hairline: 'rgba(255, 255, 255, 0.05)'
     forge-border: 'rgba(255, 128, 0, 0.3)'
     ambient-violet: '#6b21a8'
-    ambient-blue: '#1e3a8a'
     status-success: '#00c48f'
     status-warning: '#ffca39'
     status-error: '#ff8082'
     status-info: '#6ca9f7'
 typography:
+    hero:
+        fontFamily: "'Space Grotesk Variable', Arial, Helvetica, sans-serif"
+        fontSize: '61px'
+        fontWeight: 700
+        lineHeight: 1.1
     display:
         fontFamily: "'Space Grotesk Variable', Arial, Helvetica, sans-serif"
         fontSize: '49px'
+        fontWeight: 700
+        lineHeight: 1.1
+    section:
+        fontFamily: "'Space Grotesk Variable', Arial, Helvetica, sans-serif"
+        fontSize: '39px'
         fontWeight: 700
         lineHeight: 1.1
     headline:
@@ -131,7 +140,7 @@ The engineer is the collectible. Everything sits on dark matte card stock, Midni
 one warm accent, Forge Orange, struck sparingly like the printed border of a trading card. The shine
 is rare and earned: foil, glare and glow appear only when light hits (on hover, on tilt, on scroll)
 and settle back to a faint trace at rest. The signature object is literal: the profile is a 5:7
-trading card with stat rows, an ability box, an iridescent foil and a λ texture that nods to
+trading card with a portrait, an ability box, an iridescent foil and a λ texture that nods to
 functional programming.
 
 The system is precision-engineered minimalism, dark and warm, playful only in the details. Layout is
@@ -170,9 +179,8 @@ exist only inside callouts.
 - **Spark Yellow** (`spark-yellow`): sparkle glints only. Never text, never surfaces.
 - **Status** (`status-success`, `status-warning`, `status-error`, `status-info`): callouts only, as
   a 3px left rule over a light tint of the same hue.
-- **Ambient Violet** (`ambient-violet`) and **Ambient Blue** (`ambient-blue`): the two cool blobs
-  drifting behind the page beside an orange one, always heavily blurred. Never text, never surfaces,
-  never edges.
+- **Ambient Violet** (`ambient-violet`): the cool blob drifting behind the page beside an orange
+  one, always heavily blurred. Never text, never surfaces, never edges.
 
 ### Neutral
 
@@ -183,8 +191,8 @@ exist only inside callouts.
 - **Paper White** (`paper-white`): primary text, a barely warm white. **Paper White Muted**
   (`paper-white-muted`) for secondary copy; **Ice White** (`ice-white`) for subtle text.
 - **Lead Grey** (`lead-grey`): lead paragraphs such as the hero subheadline. **Readout Grey**
-  (`readout-grey`): monospace metadata such as the tech ticker, card stat labels, the trading card's
-  footer line and code line numbers; the quietest text that keeps 4.5:1 on Console Raised.
+  (`readout-grey`): monospace metadata such as dates, roles and years, the trading card's footer
+  line and code line numbers; the quietest text that keeps 4.5:1 on Console Raised.
 - **Console Well** (`console-well`): a 30% black well sunk into a surface, behind the hero badge and
   the card ability box.
 - **Hairline** (`hairline`): 5% white dividers and top highlights inside cards.
@@ -210,13 +218,17 @@ root size is 18px, so 1rem = 18px.
 
 ### Hierarchy
 
-- **Display** (700, 49px, 1.1, balanced wrap): the hero headline only; 39px below 768px. Its accent
-  half carries a Forge Orange to Forge Orange Text gradient fill.
+- **Hero** (700, up to 61px, 1.1, -0.02em): the hero headline only, two sentences, one line each. It
+  scales with its column (`--measure` holds the longer sentence's length in ems, per language), so
+  neither sentence wraps. The second sentence is Forge Orange.
+- **Display** (700, 49px, 1.1): the profile headline; 39px below 768px.
+- **Section** (700, 39px, 1.1): home page section titles; 31px below 768px. **Item title** (700,
+  25px): services and results inside them.
 - **Headline** (700, 2.5rem, 1.1): page H1; 2rem below 768px.
 - **Title** (600, 1.8rem H2 / 1.5rem H3, 1.1–1.25): section and card titles.
 - **Body** (400, 18px, 1.65): all reading text. Prose columns cap at 680px.
-- **Label** (400, 12–14px mono): tags, badges, dates (uppercase, 0.05em tracking), service metadata,
-  the hero tech ticker and trading-card stats (10px uppercase labels).
+- **Label** (400, 12–14px mono): tags, badges, dates (uppercase, 0.05em tracking), service metadata
+  and the trading card's small print. 12px is the smallest size anywhere.
 
 ### Named Rules
 
@@ -230,17 +242,19 @@ on phones (0 at 320px), 24px from 768px, 32px from 901px. Spacing follows an 8px
 steps: 8px inline gaps, 16px stacks, 24px blocks and card padding, 32px groups, 48px sections and
 80px page-level breathing room (the hero pads 80px, 48px below 900px).
 
-The home hero is a two-column grid (text beside the holo card, 48px gap) that collapses to one
-column below 900px, with the card first and the text centered. Service tiles run three across and
-stack below 900px. Long-form posts use a 680px prose column; code blocks and images break out wider.
-Breakpoints: 767px (phone), 900px (tablet portrait), 1200px (tablet landscape).
+The home hero is a 3:2 grid (text beside the holo card, 48px gap) that collapses to one column below
+900px, text first, so the headline and the call to action stay in the first viewport. Everything on
+the home page is left-aligned; a section's heading row may end in a link. Result cards run three
+across; the newest post stands beside the other three. Both stack below 900px. Long-form posts use a
+680px prose column; code blocks and images break out wider. Breakpoints: 767px (phone), 900px
+(tablet portrait), 1200px (tablet landscape).
 
 ## Elevation & Depth
 
 Flat tonal layering, not shadows. Depth comes from stepping between Midnight Console and Console
 Raised, from translucent black wells (30% black behind badges and the ability box), and from light:
-glows and halos that appear on interaction. Behind everything, three heavily blurred blobs (orange,
-purple, blue; 80px blur, 25–40% opacity) drift slowly as ambient light, hidden under reduced motion.
+glows and halos that appear on interaction. Behind everything, two heavily blurred blobs (orange and
+purple; 80px blur, 25–40% opacity) drift slowly as ambient light, hidden under reduced motion.
 
 ### Shadow Vocabulary
 
@@ -261,8 +275,8 @@ purple, blue; 80px blur, 25–40% opacity) drift slowly as ambient light, hidden
 
 Softly rounded rectangles with one deliberately round exception. Tags are crisp (4px), callouts and
 inputs gentle (8px), cards and the holo card generous (16px), and buttons nearly pill-shaped (24px).
-Fully round forms are reserved for the hero badge, the tech-ticker dots and the ambient blobs.
-Borders are hairlines: 0.5px on tags, 1px elsewhere, mostly translucent orange or white.
+Fully round forms are reserved for the hero badge and the ambient blobs. Borders are hairlines:
+0.5px on tags, 1px elsewhere, mostly translucent orange or white.
 
 ## Components
 
@@ -308,12 +322,12 @@ icon in the status color and 14px body copy.
 ### Holo Profile Card
 
 The collectible. A 5:7 trading card on a dark slate base with an 11px inset printed border in 10%
-orange. Layers, bottom to top: content (monospace stats, the name in uppercase Space Grotesk, a 4:3
-avatar, an ability box with an orange left rule); an iridescent foil (orange, violet and cyan
+orange. Layers, bottom to top: content (the portrait, the name in uppercase Space Grotesk, the job
+title, an ability box with an orange left rule); an iridescent foil (orange, violet and cyan
 spectrum over a 17px λ pattern, color-dodge, 10% at rest and 25% on hover); a cursor-following white
 glare; an inner orange ambient glow; and a sheen border whose angle follows the cursor. On desktop
-it tilts in 3D toward the pointer; on mobile it rests tilted and follows scroll; container queries
-scale it with its column.
+it tilts in 3D toward the pointer; on mobile it turns with its way through the viewport. It follows
+the width of its column: the text keeps its size and the portrait gives way.
 
 ### Hero Badge
 
@@ -322,19 +336,25 @@ hairline, announcing availability above the headline.
 
 ### Merged Band
 
-The home services section, after GitHub's "Branch merged" banner: the one place the Forge Ember wash
-fills a section. A 16px-cornered band with the header bar's 60° ember gradient and hairline, Ambient
-Violet pooled in the lower-left corner and a faint forge glow in the upper-right (radial light, not
-a surface). The craft's glyphs (λ, cube, loop, pointer, braces, prompt) and Spark Yellow glints are
-scattered as merge confetti at three depths (30%, 50% and 70% opacity), cropped by the band's edge:
-below the header on desktop, a strip above it on phones. Each glyph floats on its own slow loop
-(7–12s, out of step with the others), further the nearer it sits. The title is Forge Orange. The
-services hang on one straight 2px line at 30% orange as releases, each marked by a solid Forge
-Orange node carrying its glyph in dark (pointer, loop, cube), like the banner's status chip. Between
-releases sit small commits: 8px solid orange dots, a few per stretch, the last run trailing off past
-the final release. Scroll draws the line down after a scan line 60% down the viewport: each commit
-pops in as the line's tip reaches it, and each release lands with a flash of the Halo. Without
-scroll timelines the line rests drawn; under reduced motion nothing moves.
+The home services section: the one place the Forge Ember wash fills a section. A 16px-cornered band
+with the header bar's 60° ember gradient and hairline, Ambient Violet pooled in the lower-left
+corner and a faint forge glow in the upper-right (radial light, not a surface).
+
+On the left, an isometric stack of three layers, one per service: a window with a button being
+clicked (product), the delivery loop, and equal building blocks with the middle one lit (platform).
+Every element of the drawing stands for something in the text beside it; nothing is confetti. Faces
+are three tones of Console Raised warmed with Forge Ember, edges are ember, and orange marks the one
+active part per layer.
+
+On the right, the services are callouts, as in a technical drawing: a 2px wire leaves the corner of
+each layer, crosses the gap and becomes the rule under the service's title, with one or two
+sentences below. Pointing at a service slides its layer out of the stack and makes its wire glow.
+Below 900px the stack sits above the callouts; the wires can't reach it there, so each title carries
+its layer's glyph (pointer, loop, cube).
+
+When a wire crosses a scan line 60% down the viewport, a spark leaves the layer, draws the wire live
+and kindles the title as it passes. It plays once per strike, on the clock, and never scrubs. Under
+reduced motion everything rests lit.
 
 ## Do's and Don'ts
 

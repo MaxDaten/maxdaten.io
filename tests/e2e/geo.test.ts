@@ -177,9 +177,7 @@ const jobTitle = 'Freelance Platform & Product Engineer';
 test('the hero card and JSON-LD carry the one job title', async ({ page }) => {
     const person = byType(await jsonLd(page, '/en'), 'Person');
     expect(person?.jobTitle).toBe(jobTitle);
-    await expect(
-        page.locator('.stat-row', { hasText: 'CLASS' }).locator('.stat-value')
-    ).toHaveText(jobTitle);
+    await expect(page.locator('.card-role')).toHaveText(jobTitle);
 });
 
 test('JSON-LD Person lists the agreed expertise and bio', async ({ page }) => {
@@ -208,9 +206,7 @@ test('/about/jloos shows the front-page card next to the bio', async ({
     await page.goto('/about/jloos');
 
     await expect(page.locator('h1')).toHaveText('Jan-Philip Loos');
-    await expect(
-        page.locator('.stat-row', { hasText: 'CLASS' }).locator('.stat-value')
-    ).toHaveText(jobTitle);
+    await expect(page.locator('.card-role')).toHaveText(jobTitle);
     await expect(page.getByText('company behind Papego')).toBeVisible();
     await expect(page.getByText('Nix & devenv')).toBeVisible();
     await expect(page.getByText('Bug resistance')).toHaveCount(0);

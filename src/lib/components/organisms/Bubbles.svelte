@@ -6,7 +6,6 @@
 <div class="ambient-background">
     <div class="blob orange"></div>
     <div class="blob purple"></div>
-    <div class="blob blue"></div>
 </div>
 
 <style>
@@ -44,15 +43,6 @@
         animation: float-purple 30s ease-in-out infinite;
     }
 
-    .blue {
-        background: var(--color-ambient-blue);
-        width: 300px;
-        height: 300px;
-        bottom: -50px;
-        left: -50px;
-        animation: float-blue 22s ease-in-out infinite;
-    }
-
     @keyframes float-orange {
         0%,
         100% {
@@ -79,16 +69,6 @@
         }
         75% {
             transform: translate(10px, -20px);
-        }
-    }
-
-    @keyframes float-blue {
-        0%,
-        100% {
-            transform: translate(0, 0);
-        }
-        50% {
-            transform: translate(25px, -20px);
         }
     }
 

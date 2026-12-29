@@ -70,8 +70,8 @@ calendar booking link). The blog and gems demonstrate depth and earn trust and i
 - 15+ years in product development, platform architecture and tech leadership.
 - Klingel Gruppe (e-commerce): platform and delivery at 100M+ requests a day, 20M product updates
   daily without incidents. May be named.
-- Fielmann: tech lead for an optometric measurement product used to fit spectacle lenses, rolled out
-  to 700+ retail stores.
+- Fielmann: technical PM, together with the rollout manager, for an optometric measurement product
+  used to fit spectacle lenses, rolled out to 700+ retail stores.
 - Papego: co-founder; German Design Award 2018.
 - No client names are off-limits.
 - **Absent — do not fabricate:** testimonials, case studies, talks, client logos, metrics beyond

@@ -2,15 +2,16 @@ import type { TranslationKeys } from './types';
 
 export const en: TranslationKeys = {
     // Hero
-    'hero.badge': 'Available for 2026',
+    'hero.badge': 'Available for new projects',
     'hero.headline': 'Products that ship',
     'hero.headlineAccent': 'Systems that scale',
     'hero.subheadline':
-        'I build your product and the platform under it: Kubernetes, Nix, continuous delivery. Hands-on in your team, and the knowledge stays. Hamburg & remote.<br><br>Freelance Platform & Product Engineer with 15+ years in product development, platform architecture and tech leadership — from startup to systems at 100M+ requests a day.',
+        'Modern product engineering, hands-on in your team. I build your product and the platform under it, and the knowledge stays.',
+    'hero.facts':
+        '15+ years, from my own startup to 100M+ requests a day. Hamburg & remote.',
     'hero.ctaBook': 'Book a Call',
-    'hero.ctaProjects': 'View Projects',
+    'hero.ctaProjects': 'See my work',
     'hero.abilityDescription': 'Deployed to 700+ retail locations at Fielmann',
-    'hero.techTag5': 'DX',
 
     // Navigation
     'nav.blog': 'Blog',
@@ -31,30 +32,34 @@ export const en: TranslationKeys = {
 
     // Recent Posts
     'recentPosts.title': 'Blog posts',
-    'recentPosts.description': 'Most recent blog posts',
-    'recentPosts.viewMore': 'View More',
+    'recentPosts.viewMore': 'All posts',
 
     // Services and selected results (home page)
     'services.title': 'What I do',
     'services.description':
-        'Hands-on, alongside your team, so the knowledge stays when I leave.',
+        'I work inside your team. When I leave, it carries on without me.',
     'services.platform.title': 'Platform Engineering',
     'services.platform.text':
-        'Developer platforms and toolchains your teams own: Kubernetes, GitOps and reproducible environments with Nix and devenv, so every developer and every CI run uses the same tools.',
+        'The same tools on every laptop and in every build. Your teams run the platform themselves, with Kubernetes, GitOps, Nix and devenv.',
     'services.delivery.title': 'Continuous Delivery',
     'services.delivery.text':
-        'From brittle release pipelines to continuous delivery: trunk-based development, reliable test automation and one automated path to production.',
+        'One automated path to production, with tests you can trust. Every merge can go live.',
     'services.product.title': 'Modern Product Engineering',
     'services.product.text':
-        'End to end, from infrastructure to UI: I strengthen your team’s strategic problem solving, agile development in small increments and close ties to real user feedback.',
+        'Small steps, shipped early and checked with real users. From the first idea to the finished screen.',
     'results.title': 'Selected work',
-    'results.description': 'Results from previous engagements.',
-    'results.klingel':
-        'Platform and delivery for an e-commerce group serving 100M+ requests a day, with 20M product updates daily without incidents.',
-    'results.fielmann':
-        'Tech lead for an optometric measurement product used to fit spectacle lenses, rolled out to 700+ retail stores.',
-    'results.papego':
-        'Co-founded the company behind Papego, winner of the German Design Award 2018.',
+    'results.klingel.title': '100M+ requests a day',
+    'results.klingel.text':
+        'Platform and delivery for an e‑commerce group. 20M product updates a day, without incidents.',
+    'results.fielmann.title': 'Lenses made to measure in 700+ stores',
+    'results.fielmann.text':
+        'Opticians use the tablet app to measure how lenses must sit in front of the eyes. Together with the rollout manager, I took over the technical PM role.',
+    'results.papego.title': 'Papego: the book stays at home',
+    'results.papego.text':
+        'Continue a printed book on your phone. German Design Award 2018. At Briends, we also consulted on product development and technical product management.',
+
+    // Closing call to action (home page)
+    'closing.title': 'What do you want to build?',
 
     // Meta / SEO
     'meta.title': 'Platform & Product Engineer, Hamburg | Jan-Philip Loos',

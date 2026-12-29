@@ -2,6 +2,10 @@
     import { page } from '$app/state';
     import Card from '#lib/components/atoms/Card.svelte';
     import { siteHref } from '#lib/i18n/index.js';
+    import {
+        formatAbsoluteDate,
+        formatDateISO,
+    } from '#lib/utils/format-date.js';
     import Tag from '#lib/components/atoms/Tag.svelte';
     import type { ListingPost } from '#lib/sanity/listing.js';
     import { urlFor, generateSrcSet } from '#lib/sanity/image.js';
@@ -15,6 +19,8 @@
         priority?: boolean;
         /** One level below the heading of the section the card sits in. */
         headingLevel?: 'h2' | 'h3';
+        /** For short lists: featured sets a large title, brief drops the excerpt. Both show the date. */
+        variant?: 'default' | 'featured' | 'brief';
     };
 
     let {
@@ -23,6 +29,7 @@
         sizes = '(max-width: 900px) calc(100vw - 2rem), 500px',
         priority = false,
         headingLevel = 'h2',
+        variant = 'default',
     }: Props = $props();
 
     const COVER_WIDTHS = [320, 400, 480, 640, 800, 1000, 1280, 1600, 2000];
@@ -52,21 +59,30 @@
 
 <Card
     href={siteHref(`/${post.slug}`, page.url.origin)}
-    class="blog-post-card"
+    class="blog-post-card {variant}"
     image={showImage && hasCoverImage ? sanityImage : undefined}
 >
     {#snippet content()}
         <svelte:element this={headingLevel} class="title">
             {post.title}
         </svelte:element>
-        {#if post.excerpt}
+        {#if post.excerpt && variant !== 'brief'}
             <p class="text">
                 {post.excerpt}
             </p>
         {/if}
     {/snippet}
     {#snippet footer()}
-        {#if post.tags?.length}
+        {#if variant !== 'default'}
+            <div class="tags dated">
+                <time datetime={formatDateISO(post.date)}
+                    >{formatAbsoluteDate(post.date)}</time
+                >
+                {#each post.tags.slice(0, 1) as tag (tag)}
+                    <Tag>{tag}</Tag>
+                {/each}
+            </div>
+        {:else if post.tags?.length}
             <div class="tags">
                 {#each post.tags.slice(0, 2) as tag, index (index)}
                     <Tag>{tag}</Tag>
@@ -86,8 +102,19 @@
             font-size: var(--text-heading-4);
             font-family: var(--font--title), serif;
             font-weight: 700;
-            line-height: var(--text-body-leading);
+            line-height: var(--leading-title);
+            text-wrap: balance;
             margin: 0;
+        }
+
+        .tags.dated {
+            gap: var(--space-inline) var(--space-stack);
+
+            time {
+                font-family: var(--font--mono), monospace;
+                font-size: var(--text-small);
+                color: var(--color-text-dim);
+            }
         }
 
         .tags {
@@ -98,9 +125,23 @@
         }
 
         .text {
-            margin: var(--space-hairline) 0 0 0;
+            margin: var(--space-inline) 0 0 0;
             font-size: var(--text-ui);
-            text-align: justify;
+            text-wrap: pretty;
+        }
+
+        &:global(.featured) {
+            .title {
+                font-size: var(--text-section-compact);
+                line-height: var(--text-heading-leading);
+                text-wrap: balance;
+            }
+
+            .text {
+                margin-top: var(--space-stack);
+                font-size: var(--text-body);
+                color: var(--color-text-lead);
+            }
         }
 
         :global(.cover-image) {
