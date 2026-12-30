@@ -1,5 +1,9 @@
 import { defineType, defineField, defineArrayMember } from 'sanity';
 import { FileTextIcon } from 'lucide-react';
+import {
+    externalLinkAnnotation,
+    internalLinkAnnotation,
+} from '../fields/annotations';
 import { isUniqueAcrossAllDocuments } from '../fields/slug';
 
 /**
@@ -76,38 +80,8 @@ export const postType = defineType({
                             { title: 'Code', value: 'code' },
                         ],
                         annotations: [
-                            {
-                                name: 'link',
-                                type: 'object',
-                                title: 'External Link',
-                                fields: [
-                                    {
-                                        name: 'href',
-                                        type: 'url',
-                                        title: 'URL',
-                                        validation: (rule) =>
-                                            rule.uri({
-                                                scheme: [
-                                                    'http',
-                                                    'https',
-                                                    'mailto',
-                                                ],
-                                            }),
-                                    },
-                                ],
-                            },
-                            {
-                                name: 'internalLink',
-                                type: 'object',
-                                title: 'Internal Link',
-                                fields: [
-                                    {
-                                        name: 'reference',
-                                        type: 'reference',
-                                        to: [{ type: 'post' }, { type: 'gem' }],
-                                    },
-                                ],
-                            },
+                            externalLinkAnnotation,
+                            internalLinkAnnotation,
                         ],
                     },
                 }),
