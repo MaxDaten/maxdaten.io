@@ -14,8 +14,11 @@ export const en: TranslationKeys = {
     'hero.abilityDescription': 'Deployed to 700+ retail locations at Fielmann',
 
     // Navigation
+    'nav.services': 'Services',
+    'nav.work': 'Work',
     'nav.blog': 'Blog',
     'nav.gems': 'Gems',
+    'nav.menu': 'Menu',
     'nav.skipToContent': 'Skip to content',
 
     // Footer

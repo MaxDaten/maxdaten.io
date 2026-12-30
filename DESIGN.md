@@ -175,8 +175,8 @@ exist only inside callouts.
 - **Forge Orange Text** (`forge-orange-text`): the lighter orange for small accent text on
   orange-tinted surfaces (tags, service metadata), where Forge Orange drops below 4.5:1. The same
   hue opens the holo foil's spectrum.
-- **Forge Ember** (`forge-ember`): the burnt shade behind the header and footer bars, a 60° gradient
-  wash from 30% to 10% with a 30% hairline edge.
+- **Forge Ember** (`forge-ember`): the burnt shade behind the footer bar and the Merged Band, a 60°
+  gradient wash from 30% to 10% with a 30% hairline edge.
 
 ### Tertiary
 
@@ -319,15 +319,23 @@ Confident and luminous: bold labels on near-pill shapes that answer hover with a
 
 ### Navigation
 
-Header links in Paper White, 32px apart (16px on phones, with 44px tap targets). Hover turns a link
-Forge Orange with a soft text glow; the active link is Forge Orange with a 2px orange underline 4px
-below. Header and footer share the Forge Ember gradient wash and a 30% ember hairline.
+The header floats: a fully round bar of frosted glass, 60px high and 16px below the top edge, with a
+Forge Border hairline. It stays in view while the page scrolls; jumps and keyboard focus stop below
+it. Its box reaches past the text column so that the logo stands exactly on the column's edge. It
+holds the sections of the home page, the blog, the gems, the other language and the booking button,
+the only filled element.
+
+Links are Paper White, 24px apart. Hover turns a link Forge Orange with a soft text glow; the page
+or section in view is Forge Orange Text. Up to 900px the links move into a menu, a Console Raised
+panel below the bar's right end; logo and booking button stay. Where the button's words don't fit
+beside the logo, its calendar icon stands in. The footer keeps the Forge Ember wash and hairline.
 
 The logo is drawn, not typed: the name in Paper White, "io" in Signal Orange, and the lit cube of
 the platform layer as the dot. The cube stands on the baseline where it is half as wide, so its tip
-hangs a little below. Logo, links and language switcher share one baseline. On load a light runs
-over the name once and the cube drops into place; the name is readable throughout. The cube alone is
-the favicon; on home screens it sits on the page background.
+hangs a little below. Links and booking button share one baseline; the larger logo is centred in the
+bar by its own height. On load a light runs over the name once and the cube drops into place; the
+name is readable throughout. The cube alone is the favicon; on home screens it sits on the page
+background.
 
 ### Callouts
 
@@ -363,7 +371,7 @@ hairline, announcing availability above the headline.
 ### Merged Band
 
 The home services section: the one place the Forge Ember wash fills a section. A 16px-cornered band
-with the header bar's 60° ember gradient and hairline, Ambient Violet pooled in the lower-left
+with the footer bar's 60° ember gradient and hairline, Ambient Violet pooled in the lower-left
 corner and a faint forge glow in the upper-right (radial light, not a surface).
 
 On the left, an isometric stack of three layers, one per service: a window with a button being

@@ -14,8 +14,11 @@ export const de: TranslationKeys = {
     'hero.abilityDescription': 'Ausgerollt in 700+ Fielmann-Filialen',
 
     // Navigation
+    'nav.services': 'Leistungen',
+    'nav.work': 'Projekte',
     'nav.blog': 'Blog',
     'nav.gems': 'Gems',
+    'nav.menu': 'Menü',
     'nav.skipToContent': 'Zum Inhalt springen',
 
     // Footer

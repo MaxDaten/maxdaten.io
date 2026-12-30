@@ -54,15 +54,16 @@ test.describe('touch targets on phones', () => {
         }
     });
 
-    test('language switcher and legal links are at least 44px tall', async ({
+    test('header, menu and legal links are at least 44px tall', async ({
         page,
     }) => {
         await page.goto('/en');
+        await page.getByRole('button', { name: 'Menu' }).click();
         const links = await sizes(
             page,
-            '.language-switcher a, footer .legal a'
+            'header .button, header .toggle, #site-menu a, footer .legal a'
         );
-        expect(links.length).toBeGreaterThanOrEqual(4);
+        expect(links.length).toBe(9);
         for (const link of links) {
             expect(link.height, link.name).toBeGreaterThanOrEqual(44);
             expect(link.width, link.name).toBeGreaterThanOrEqual(24);
@@ -262,15 +263,19 @@ test.describe('services drawing', () => {
 });
 
 for (const width of [320, 344, 360, 390, 1280]) {
-    test(`logo and navigation share a baseline at ${width}px`, async ({
+    test(`logo is centred and links share a baseline at ${width}px`, async ({
         page,
     }) => {
         await page.setViewportSize({ width, height: 800 });
         await page.goto('/en');
         await page.evaluate(() => document.fonts.ready);
-        const { logo, links } = await page.evaluate(() => {
-            const svg =
-                document.querySelector<SVGSVGElement>('header svg.logo');
+        const { offset, links } = await page.evaluate(() => {
+            const middle = (selector: string) => {
+                const box = document
+                    .querySelector(selector)!
+                    .getBoundingClientRect();
+                return box.top + box.height / 2;
+            };
             const baseline = (link: Element) => {
                 // An empty inline block rests on the baseline of the text it follows.
                 const probe = document.createElement('span');
@@ -281,18 +286,96 @@ for (const width of [320, 344, 360, 390, 1280]) {
                 return probe.getBoundingClientRect().bottom;
             };
             return {
-                logo: new DOMPoint(0, 0).matrixTransform(svg!.getScreenCTM()!)
-                    .y,
-                links: [...document.querySelectorAll('header .links a')]
-                    .filter((link) => link.textContent?.trim())
+                offset: middle('header svg.logo') - middle('header nav'),
+                // The menu is closed on phones, and the narrowest button is an icon.
+                links: [
+                    ...document.querySelectorAll(
+                        'header .links a, header .button .label'
+                    ),
+                ]
+                    .filter(
+                        (link) =>
+                            link.checkVisibility() &&
+                            getComputedStyle(link).fontSize !== '0px'
+                    )
                     .map(baseline),
             };
         });
-        expect(links).toHaveLength(4);
-        for (const link of links) expect(Math.abs(link - logo)).toBeLessThan(1);
+        expect(links).toHaveLength(width > 900 ? 6 : width < 360 ? 0 : 1);
+        for (const link of links)
+            expect(Math.abs(link - links[0])).toBeLessThan(1);
+        expect(Math.abs(offset)).toBeLessThan(1);
         expect(await offscreenControls(page)).toEqual([]);
     });
 }
+
+test.describe('floating header', () => {
+    test('stays in view, stops jumps below itself and marks the section', async ({
+        page,
+    }) => {
+        await page.goto('/en');
+        const header = page.locator('header nav');
+        const services = header.getByRole('link', { name: 'Services' });
+        const work = header.getByRole('link', { name: 'Work' });
+
+        for (const [link, id, other] of [
+            [services, '#services', work],
+            [work, '#results', services],
+        ] as const) {
+            await link.click();
+            await expect(link).toHaveAttribute('aria-current', 'location');
+            await expect(other).not.toHaveAttribute('aria-current', /./);
+            await expect(header).toBeInViewport({ ratio: 1 });
+            const bar = (await header.boundingBox())!;
+            await expect
+                .poll(async () => (await page.locator(id).boundingBox())!.y)
+                .toBeLessThan(bar.y + bar.height + 40);
+            expect(
+                (await page.locator(id).boundingBox())!.y
+            ).toBeGreaterThanOrEqual(bar.y + bar.height);
+        }
+    });
+
+    test('its section links lead home from other pages', async ({ page }) => {
+        await page.goto('/blog');
+        await page
+            .locator('header')
+            .getByRole('link', { name: 'Services' })
+            .click();
+        await expect(page).toHaveURL(/\/en#services$/);
+        await expect(
+            page.getByRole('heading', { level: 2, name: 'What I do' })
+        ).toBeInViewport();
+    });
+
+    for (const [path, menu, first] of [
+        ['/', 'Menü', 'Leistungen'],
+        ['/en', 'Menu', 'Services'],
+    ]) {
+        test(`opens and closes its menu on a phone (${path})`, async ({
+            page,
+        }) => {
+            await page.setViewportSize({ width: 390, height: 844 });
+            await page.goto(path);
+            const toggle = page.getByRole('button', { name: menu });
+            const link = page
+                .locator('#site-menu')
+                .getByRole('link', { name: first });
+            await expect(link).toBeHidden();
+
+            await toggle.click();
+            await expect(link).toBeVisible();
+            expect(await offscreenControls(page)).toEqual([]);
+            await page.keyboard.press('Escape');
+            await expect(link).toBeHidden();
+
+            await toggle.click();
+            await link.click();
+            await expect(link).toBeHidden();
+            await expect(page).toHaveURL(/#services$/);
+        });
+    }
+});
 
 test('text scales with the browser default font size', async ({ page }) => {
     // A reader who raises the default font size from 16px to 20px expects 25% larger text.

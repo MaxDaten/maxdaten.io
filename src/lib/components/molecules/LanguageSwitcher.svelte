@@ -4,67 +4,30 @@
     import { homeHref, type Locale } from '#lib/i18n/index.js';
 
     const getLocale: () => Locale = getContext('locale');
-    let locale = $derived(getLocale());
 
-    // Both links go to the home page in that language; only the home page is translated.
-    let deHref = $derived(homeHref('de', page.url.origin));
-    let enHref = $derived(homeHref('en', page.url.origin));
+    // Offers the language the page is not in, and leads to the home page: only that is translated.
+    let other: Locale = $derived(getLocale() === 'de' ? 'en' : 'de');
 </script>
 
 <!-- eslint-disable svelte/no-navigation-without-resolve — external domain links -->
-<span class="language-switcher">
-    <a
-        href={deHref}
-        class:active={locale === 'de'}
-        aria-current={locale === 'de' ? 'true' : undefined}
-        hreflang="de"
-        aria-label="Deutsch">DE</a
-    >
-    <span class="separator" aria-hidden="true">|</span>
-    <a
-        href={enHref}
-        class:active={locale === 'en'}
-        aria-current={locale === 'en' ? 'true' : undefined}
-        hreflang="en"
-        aria-label="English">EN</a
-    >
-</span>
+<a
+    class="language-switcher"
+    href={homeHref(other, page.url.origin)}
+    hreflang={other}
+    lang={other}
+    aria-label={other === 'de' ? 'Deutsch' : 'English'}
+    >{other === 'de' ? 'DE' : 'EN'}</a
+>
 
 <!-- eslint-enable svelte/no-navigation-without-resolve -->
 
 <style>
     .language-switcher {
-        display: flex;
-        align-items: center;
-        gap: var(--space-hairline);
-        font-family: var(--font--mono), monospace;
-        font-size: var(--text-small);
-    }
-
-    .separator {
-        color: var(--color-text);
-        opacity: 0.3;
-    }
-
-    a {
-        text-decoration: none;
-        color: var(--color-text);
-        opacity: 0.5;
-        transition: opacity 0.15s ease;
         display: inline-flex;
         align-items: center;
+        min-width: var(--space-block);
         min-height: var(--size-tap-target);
-        padding: 0 var(--space-inline);
-
-        &:hover,
-        &:focus-visible {
-            opacity: 1;
-            color: var(--color-accent);
-        }
-
-        &.active {
-            opacity: 1;
-            color: var(--color-accent);
-        }
+        font-family: var(--font--mono), monospace;
+        text-decoration: none;
     }
 </style>
