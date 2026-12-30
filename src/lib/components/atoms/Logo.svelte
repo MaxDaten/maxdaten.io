@@ -13,8 +13,9 @@
         'M5157 0V-494H5272V0ZM5214 -557Q5183 -557 5161 -578Q5138 -598 5138 -632Q5138 -666 5161 -686Q5183 -707 5214 -707Q5247 -707 5269 -686Q5290 -666 5290 -632Q5290 -598 5269 -578Q5247 -557 5214 -557ZM5652 14Q5578 14 5520 -16Q5461 -47 5428 -104Q5394 -160 5394 -239V-255Q5394 -334 5428 -391Q5461 -448 5520 -478Q5578 -508 5652 -508Q5726 -508 5784 -478Q5842 -448 5876 -391Q5909 -334 5909 -255V-239Q5909 -160 5876 -104Q5842 -47 5784 -16Q5726 14 5652 14ZM5652 -88Q5715 -88 5755 -128Q5795 -169 5795 -242V-252Q5795 -325 5755 -366Q5715 -406 5652 -406Q5589 -406 5549 -366Q5509 -325 5509 -252V-242Q5509 -169 5549 -128Q5589 -88 5652 -88Z';
 </script>
 
-<!-- 36 units are a pixel at full size, which puts the baseline on a whole one: 21 of 24. -->
-<svg class="logo" class:animated viewBox="0 -756 5909 864" aria-hidden="true">
+<!-- 36 units are a pixel at full size, which puts the baseline on a whole one: 20 of 24. That is one
+     higher than the middle of the ink: the eye goes by the small letters, not by the tip of the d. -->
+<svg class="logo" class:animated viewBox="0 -720 5909 864" aria-hidden="true">
     <clipPath id="logo-letters">
         <path d={NAME} />
         <path d={ENDING} />
@@ -40,7 +41,7 @@
         <rect
             class="light"
             x="-1800"
-            y="-756"
+            y="-720"
             width="1800"
             height="864"
             fill="url(#logo-light)"
