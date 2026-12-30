@@ -35,6 +35,7 @@ for (const path of [
     '/en',
     '/blog',
     '/gems',
+    '/glossary',
     '/about/jloos',
     '/impressum',
     '/datenschutz',

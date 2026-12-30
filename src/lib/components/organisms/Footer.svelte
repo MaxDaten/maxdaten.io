@@ -1,17 +1,24 @@
 <script lang="ts">
+    import { getContext } from 'svelte';
     import { page } from '$app/state';
-    import { siteHref } from '#lib/i18n/index.js';
+    import { siteHref, t, type Locale } from '#lib/i18n/index.js';
     import Socials from '#lib/components/molecules/Socials.svelte';
     import RssLink from '#lib/components/atoms/RssLink.svelte';
     import type { Author } from '#lib/utils/types.js';
 
     let { author }: { author: Author } = $props();
+
+    const getLocale: () => Locale = getContext('locale');
+    let locale = $derived(getLocale());
 </script>
 
 <footer>
     <div class="footer-content">
         <div class="legal">
-            <!-- eslint-disable svelte/no-navigation-without-resolve -- the legal pages live on maxdaten.de -->
+            <!-- eslint-disable svelte/no-navigation-without-resolve -- the pages live on different hosts -->
+            <a href={siteHref('/glossary', page.url.origin)}
+                >{t(locale, 'footer.glossary')}</a
+            >
             <a href={siteHref('/impressum', page.url.origin)}>Impressum</a>
             <a href={siteHref('/datenschutz', page.url.origin)}>Datenschutz</a>
             <!-- eslint-enable svelte/no-navigation-without-resolve -->
@@ -52,8 +59,10 @@
 
         .legal {
             display: flex;
+            flex-wrap: wrap;
             align-items: center;
-            gap: var(--space-stack);
+            justify-content: center;
+            gap: 0 var(--space-stack);
             font-size: var(--text-ui);
 
             a {
@@ -61,6 +70,10 @@
                 align-items: center;
                 min-height: var(--size-tap-target);
             }
+        }
+
+        .copyright {
+            white-space: nowrap;
         }
 
         .socials {

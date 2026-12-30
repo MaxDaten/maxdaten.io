@@ -21,6 +21,7 @@ export interface TranslationKeys {
 
     // Footer
     'footer.impressum': string;
+    'footer.glossary': string;
 
     // Icon links (social profiles, RSS)
     'social.github': string;

@@ -4,7 +4,7 @@
     /* =========================================================================
      * Links
      * ========================================================================= */
-    & a:not(.button):not(.socials a) {
+    & a:not(.button):not(.glossary-term):not(.socials a) {
         color: var(--color-accent);
         text-decoration: underline;
         text-underline-offset: 2px;

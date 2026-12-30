@@ -8,6 +8,7 @@ import Callout from './Callout.svelte';
 import PortableImage from './PortableImage.svelte';
 import InternalLink from './InternalLink.svelte';
 import ExternalLink from './ExternalLink.svelte';
+import GlossaryTerm from './GlossaryTerm.svelte';
 import Heading from './Heading.svelte';
 
 /**
@@ -23,6 +24,7 @@ export const portableTextComponents: PortableTextComponents = {
     marks: {
         internalLink: InternalLink,
         link: ExternalLink,
+        glossaryTerm: GlossaryTerm,
     },
     // A partial override: mergeComponents spreads it over the default block styles at runtime.
     // @portabletext/svelte types CustomStyles as a full Record over every block style
@@ -44,5 +46,6 @@ export {
     PortableImage,
     InternalLink,
     ExternalLink,
+    GlossaryTerm,
     Heading,
 };

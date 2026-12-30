@@ -41,21 +41,23 @@ sessions `devenv` is a shell function wrapping it.
 
 ## Content: Sanity
 
-- All posts, gems, authors, tags and series live in Sanity — never create content files in the repo.
-  Sanity project `hvsy54ho`, dataset `production` (pass both to the Sanity MCP).
-- Schemas: `studio/schemas/documents/{post,gem,author,series,tag}.ts`. Schema changes need a studio
-  deploy (`.github/workflows/studio-deploy.yml` on push to `main`).
+- All posts, gems, glossary terms, authors, tags and series live in Sanity — never create content
+  files in the repo. Sanity project `hvsy54ho`, dataset `production` (pass both to the Sanity MCP).
+- Schemas: `studio/schemas/documents/{post,gem,term,author,series,tag}.ts`. Schema changes need a
+  studio deploy (`.github/workflows/studio-deploy.yml` on push to `main`).
 - All GROQ lives in `src/lib/sanity/queries.ts` (`defineQuery`); client in `client.ts` (CDN,
   published content only). Images via `src/lib/sanity/image.ts`.
 - Post bodies are Portable Text, rendered by components in `src/lib/sanity/portable-text/`. Code
   blocks are highlighted with Shiki in `portable-text/CodeBlock.svelte`.
+- Glossary terms (`term`) are listed on `/glossary`; the `glossaryTerm` mark in a post shows the
+  definition in a popover (`portable-text/GlossaryTerm.svelte`). Mark a term on first use only.
 - The site is prerendered (`src/routes/+layout.ts`), so published content only appears after a new
   deploy.
 
 ## Routing and i18n
 
 - `(de)/` = German home at `/`, `en/` = English home at `/en`. Only the home page is translated;
-  `/blog`, `/gems`, `/[slug]` (posts), `/about/[authorId]` are English-only.
+  `/blog`, `/gems`, `/glossary`, `/[slug]` (posts), `/about/[authorId]` are English-only.
 - Other routes: `/impressum`, `/datenschutz`, `/404`, OG images `og/[locale].jpg` + `[slug]/og.jpg`
   (satori + sharp, see `src/lib/server/og-generation.ts`; prerendered, so the smoke script checks
   them in `.vercel/output/static`), `/og-preview`, `rss.xml`, `sitemap.xml` (super-sitemap),

@@ -1,5 +1,26 @@
 import { defineQuery } from 'groq';
 
+/** Link and glossary marks with their targets; an unpublished target becomes null. */
+const markDefsProjection = `markDefs[]{
+        ...,
+        _type == "internalLink" => {
+          ...,
+          "reference": reference-> {
+            _type,
+            slug
+          }
+        },
+        _type == "glossaryTerm" => {
+          ...,
+          "reference": reference-> {
+            _type,
+            slug,
+            term,
+            definition
+          }
+        }
+      }`;
+
 /**
  * GROQ query for fetching a single post by slug.
  * Returns full content including body for rendering.
@@ -12,16 +33,7 @@ export const postBySlugQuery = defineQuery(`
     excerpt,
     body[]{
       ...,
-      markDefs[]{
-        ...,
-        _type == "internalLink" => {
-          ...,
-          "reference": reference-> {
-            _type,
-            slug
-          }
-        }
-      },
+      ${markDefsProjection},
       _type == "portableImage" => {
         "dimensions": image.asset->metadata.dimensions,
         // A blurred placeholder would show through transparent images.
@@ -122,16 +134,7 @@ export const rssPostsQuery = defineQuery(`
     _updatedAt,
     body[]{
       ...,
-      markDefs[]{
-        ...,
-        _type == "internalLink" => {
-          ...,
-          "reference": reference-> {
-            _type,
-            slug
-          }
-        }
-      }
+      ${markDefsProjection}
     },
     tags[]-> { name },
     author-> { name },
@@ -168,6 +171,31 @@ export const allGemsQuery = defineQuery(`
       "url": asset->url,
       "lqip": asset->metadata.lqip
     }
+  }
+`);
+
+/**
+ * GROQ query for the glossary, sorted alphabetically. References to unpublished terms are left out.
+ */
+export const allTermsQuery = defineQuery(`
+  *[_type == "term" && defined(slug.current)] | order(lower(term) asc) {
+    _id,
+    term,
+    "slug": slug.current,
+    definition,
+    explanation[]{
+      ...,
+      ${markDefsProjection}
+    },
+    "notToConfuseWith": notToConfuseWith[defined(@->slug.current)]-> {
+      term,
+      "slug": slug.current
+    },
+    "related": related[defined(@->slug.current)]-> {
+      term,
+      "slug": slug.current
+    },
+    source { title, url }
   }
 `);
 

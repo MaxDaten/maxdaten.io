@@ -1,5 +1,5 @@
 import { defineType, defineField, defineArrayMember } from 'sanity';
-import { FileTextIcon } from 'lucide-react';
+import { BookAIcon, FileTextIcon } from 'lucide-react';
 import {
     externalLinkAnnotation,
     internalLinkAnnotation,
@@ -82,6 +82,22 @@ export const postType = defineType({
                         annotations: [
                             externalLinkAnnotation,
                             internalLinkAnnotation,
+                            {
+                                name: 'glossaryTerm',
+                                type: 'object',
+                                title: 'Glossary Term',
+                                icon: BookAIcon,
+                                description:
+                                    'Shows the definition in place. Mark a term on first use only.',
+                                fields: [
+                                    {
+                                        name: 'reference',
+                                        type: 'reference',
+                                        to: [{ type: 'term' }],
+                                        validation: (rule) => rule.required(),
+                                    },
+                                ],
+                            },
                         ],
                     },
                 }),

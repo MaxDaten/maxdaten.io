@@ -196,6 +196,7 @@ test.describe('i18n — Blog pages remain English', () => {
     for (const path of [
         '/blog',
         '/gems',
+        '/glossary',
         '/2026-01-31-ship-your-toolchain-not-just-infrastructure',
     ]) {
         test(`${path} is marked as English`, async ({ page }) => {

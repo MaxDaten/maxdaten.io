@@ -5,6 +5,7 @@
  */
 import {
     portableTextToMarkdown,
+    type PortableTextMarkRenderer,
     type PortableTextRenderers,
 } from '@portabletext/markdown';
 import type { ArbitraryTypedObject } from '@portabletext/types';
@@ -22,6 +23,11 @@ export type LlmsPost = {
 
 const fullTextUrl = `${localeDomains.en}/llms-full.txt`;
 
+const siteLink: PortableTextMarkRenderer = ({ children, value }) => {
+    const path = internalLinkPath(value?.reference);
+    return path ? `[${children}](${canonicalUrl(path)})` : children;
+};
+
 const renderers: Partial<PortableTextRenderers> = {
     types: {
         codeBlock: ({ value }) =>
@@ -36,10 +42,8 @@ const renderers: Partial<PortableTextRenderers> = {
         youtubeEmbed: ({ value }) => (value.url ? `[Video: ${value.url}]` : ''),
     },
     marks: {
-        internalLink: ({ children, value }) => {
-            const path = internalLinkPath(value?.reference);
-            return path ? `[${children}](${canonicalUrl(path)})` : children;
-        },
+        internalLink: siteLink,
+        glossaryTerm: siteLink,
     },
 };
 

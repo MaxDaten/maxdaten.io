@@ -11,6 +11,7 @@ import { authorType } from './documents/author';
 import { seriesType } from './documents/series';
 import { postType } from './documents/post';
 import { gemType } from './documents/gem';
+import { termType } from './documents/term';
 
 export const schemaTypes = [
     // Object types (must be registered before documents that use them)
@@ -25,4 +26,5 @@ export const schemaTypes = [
     seriesType,
     postType,
     gemType,
+    termType,
 ];

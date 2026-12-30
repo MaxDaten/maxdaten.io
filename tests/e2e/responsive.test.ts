@@ -63,7 +63,7 @@ test.describe('touch targets on phones', () => {
             page,
             'header .button, header .toggle, #site-menu a, footer .legal a'
         );
-        expect(links.length).toBe(9);
+        expect(links.length).toBe(10);
         for (const link of links) {
             expect(link.height, link.name).toBeGreaterThanOrEqual(44);
             expect(link.width, link.name).toBeGreaterThanOrEqual(24);
@@ -437,7 +437,7 @@ for (const width of [320, 360, 375]) {
     test.describe(`no controls clipped at ${width}px`, () => {
         test.use({ viewport: { width, height: 800 } });
 
-        for (const path of ['/', '/en', '/blog', '/gems']) {
+        for (const path of ['/', '/en', '/blog', '/gems', '/glossary']) {
             test(path, async ({ page }) => {
                 await page.goto(path);
                 expect(await offscreenControls(page)).toEqual([]);

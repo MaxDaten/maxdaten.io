@@ -23,6 +23,7 @@ export const en: TranslationKeys = {
 
     // Footer
     'footer.impressum': 'Impressum',
+    'footer.glossary': 'Glossary',
 
     // Icon links (social profiles, RSS)
     'social.github': 'GitHub profile',

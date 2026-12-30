@@ -14,6 +14,12 @@ describe('internalLinkPath', () => {
         ).toBe('/gems#a-gem');
     });
 
+    it('links a term to its entry on /glossary', () => {
+        expect(
+            internalLinkPath({ _type: 'term', slug: { current: 'a-term' } })
+        ).toBe('/glossary#a-term');
+    });
+
     it('has no path for a missing reference', () => {
         expect(internalLinkPath(undefined)).toBeUndefined();
         expect(internalLinkPath({ _type: 'post' })).toBeUndefined();
