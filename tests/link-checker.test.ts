@@ -10,10 +10,11 @@ const sanity = createClient({
     useCdn: true,
 });
 
-// Every external link in published post bodies and every gem URL.
+// Every external link in published posts, gems and glossary terms.
 const LINKS_QUERY = `{
   "posts": *[_type == "post"]{ "source": slug.current, "urls": body[].markDefs[_type == "link"].href },
-  "gems": *[_type == "gem"]{ "source": "gem: " + title, "urls": [url] }
+  "gems": *[_type == "gem"]{ "source": "gem: " + title, "urls": [url] },
+  "terms": *[_type == "term"]{ "source": "term: " + term, "urls": [source.url, ...explanation[].markDefs[_type == "link"].href] }
 }`;
 
 // Sites that block automated requests but are reliable.
@@ -53,17 +54,17 @@ async function check(url: string): Promise<string | null> {
 describe.skipIf(process.env.VITEST_SKIP_SLOW === 'true')(
     'Sanity content link checker',
     () => {
-        it('has no dead external links in posts and gems', async () => {
-            const { posts, gems } =
+        it('has no dead external links in posts, gems and terms', async () => {
+            const { posts, gems, terms } =
                 await sanity.fetch<
                     Record<
-                        'posts' | 'gems',
+                        'posts' | 'gems' | 'terms',
                         { source: string; urls: (string | null)[] | null }[]
                     >
                 >(LINKS_QUERY);
 
             const sourcesByUrl = new Map<string, string[]>();
-            for (const { source, urls } of [...posts, ...gems]) {
+            for (const { source, urls } of [...posts, ...gems, ...terms]) {
                 for (const url of urls ?? []) {
                     if (
                         !url ||
@@ -106,7 +107,7 @@ describe.skipIf(process.env.VITEST_SKIP_SLOW === 'true')(
             }
 
             console.log(
-                `Checked ${urls.length} links from ${posts.length} posts and ${gems.length} gems.`
+                `Checked ${urls.length} links from ${posts.length} posts, ${gems.length} gems and ${terms.length} terms.`
             );
             expect(dead, `dead links:\n${dead.join('\n')}`).toEqual([]);
         }, 180_000);

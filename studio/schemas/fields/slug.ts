@@ -4,7 +4,7 @@ import type { SlugIsUniqueValidator } from 'sanity';
  * Validates that a slug is unique across ALL document types in the dataset.
  * This ensures global uniqueness for URL routing (no two documents can have the same slug).
  *
- * Used by: tag, author, series, post, gem schemas
+ * Used by: tag, author, series, post, gem, term schemas
  */
 export const isUniqueAcrossAllDocuments: SlugIsUniqueValidator = async (
     slug,

@@ -19,7 +19,7 @@ const posts = [
     ...sitemap.matchAll(/<loc>https:\/\/www\.maxdaten\.io\/([^/<]+)<\/loc>/g),
 ]
     .map((m) => m[1])
-    .filter((slug) => !['en', 'blog', 'gems'].includes(slug));
+    .filter((slug) => !['en', 'blog', 'gems', 'glossary'].includes(slug));
 report(posts.length >= 5, `${posts.length} posts in the sitemap`);
 
 for (const path of [

@@ -84,6 +84,7 @@ export const structure = (S: StructureBuilder) =>
                                         ])
                                 ),
                             S.documentTypeListItem('gem').title('Gems'),
+                            S.documentTypeListItem('term').title('Glossary'),
                         ])
                 ),
             S.divider(),

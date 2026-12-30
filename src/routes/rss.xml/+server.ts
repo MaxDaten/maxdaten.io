@@ -33,6 +33,19 @@ type SanityPostForRss = {
     };
 };
 
+const siteLink = ({
+    children,
+    value,
+}: {
+    children: string;
+    value?: PortableTextMarkDefinition & {
+        reference?: InternalLinkReference;
+    };
+}) => {
+    const path = internalLinkPath(value?.reference);
+    return path ? `<a href="${canonicalUrl(path)}">${children}</a>` : children;
+};
+
 /**
  * Custom Portable Text components for RSS HTML rendering.
  * These must produce clean HTML suitable for RSS readers.
@@ -77,20 +90,9 @@ const rssComponents = {
         },
     },
     marks: {
-        internalLink: ({
-            children,
-            value,
-        }: {
-            children: string;
-            value?: PortableTextMarkDefinition & {
-                reference?: InternalLinkReference;
-            };
-        }) => {
-            const path = internalLinkPath(value?.reference);
-            return path
-                ? `<a href="${canonicalUrl(path)}">${children}</a>`
-                : children;
-        },
+        internalLink: siteLink,
+        // Feed readers get no popover; the term links to its glossary entry.
+        glossaryTerm: siteLink,
         link: ({
             children,
             value,

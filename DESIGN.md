@@ -342,6 +342,13 @@ sits on the page background.
 A 3px status-colored left rule over an 8% tint of the same hue, 8px corners, 16px padding, a 20px
 icon in the status color and 14px body copy.
 
+### Glossary Terms
+
+A term in a post keeps its text colour and gets a dotted Forge Orange underline; solid orange stays
+the sign of a link. Clicking it opens the definition in a Console Raised panel with a Forge Border
+hairline, 8px corners and 16px padding, below the term or above it where space runs out; on phones
+it spans the screen. Only the first use in a post is marked.
+
 ### Holo Profile Card
 
 The collectible. A 5:7 trading card on a dark slate base with an 11px inset printed border in 10%

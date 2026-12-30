@@ -44,6 +44,7 @@ describe('vercel.json redirects', () => {
         ['maxdaten.de', '/en', 'https://www.maxdaten.io/en'],
         ['maxdaten.de', '/blog', 'https://www.maxdaten.io/blog'],
         ['maxdaten.de', '/gems', 'https://www.maxdaten.io/gems'],
+        ['maxdaten.de', '/glossary', 'https://www.maxdaten.io/glossary'],
         ['maxdaten.de', '/00-uses', 'https://www.maxdaten.io/00-uses'],
         [
             'maxdaten.de',

@@ -5,6 +5,7 @@ import { expect, test, type Page } from '@playwright/test';
 for (const [path, title] of [
     ['/blog', 'All Blog Posts'],
     ['/gems', 'Gems of Precious Friends'],
+    ['/glossary', 'Glossary'],
 ]) {
     test(`${path} has one H1 naming the page`, async ({ page }) => {
         await page.goto(path);
@@ -258,6 +259,23 @@ test('/gems has its own title, description and item list', async ({ page }) => {
 
     const list = byType(await jsonLd(page, '/gems'), 'ItemList');
     expect(list?.numberOfItems).toBeGreaterThan(0);
+});
+
+test('/glossary has its own title, description and term set', async ({
+    page,
+}) => {
+    await page.goto('/glossary');
+    await expect(page).toHaveTitle('Glossary | maxdaten.io');
+    await expect(page.locator('meta[property="og:title"]')).toHaveAttribute(
+        'content',
+        'Glossary'
+    );
+
+    // One DefinedTerm per entry on the page; the entries themselves come from Sanity.
+    const set = byType(await jsonLd(page, '/glossary'), 'DefinedTermSet');
+    expect(set?.hasDefinedTerm).toHaveLength(
+        await page.locator('article.entry').count()
+    );
 });
 
 test('a post carries article tags, word count and its author', async ({
