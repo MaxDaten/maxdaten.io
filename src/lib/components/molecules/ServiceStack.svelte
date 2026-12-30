@@ -20,7 +20,7 @@
     const CLOSED = 44; // leaves room for the blocks in between
     const WINDOW = { w: 112, t: 136 }; // on its slab; seen from above it is 1.25 times as large
 
-    // Platform: equal blocks, back to front, the middle one lit.
+    // Platform: equal blocks, back to front, the middle one lit and stamped with a λ.
     const blocks = [
         [-1, 1],
         [-1, 0],
@@ -32,6 +32,11 @@
         [1, 0],
         [1, -1],
     ];
+    const LID = THICKNESS + 22;
+    const lambda =
+        'M2 0L5 0L10.9 12L7.9 12L5.5 7.1L3 12L0 12L4 4.3L3.1 2.4L2 2.4z';
+    // Its base runs along the lid's lower right edge, like the lines in the window above.
+    const stamp = (z: number) => `${lay(z, 2.2, camera)} translate(-5.45 -6)`;
     const loop =
         'M0 0C-18-26-34-36-50-36A36 36 0 1 0-50 36C-34 36-18 26 0 0C18-26 34-36 50-36A36 36 0 1 1 50 36C34 36 18 26 0 0z';
 
@@ -237,9 +242,23 @@
 {#snippet platform()}
     {#each blocks as [w, t] (`${w} ${t}`)}
         {@render solid(
-            box(w * 46, t * 46, 38, 38, 22, THICKNESS, camera),
+            box(w * 46, t * 46, 38, 38, LID - THICKNESS, THICKNESS, camera),
             w === 0 && t === 0 ? 'lit' : 'part'
         )}
+        {#if w === 0 && t === 0}
+            <!-- The walls of the imprint, then its floor, seen through the opening. -->
+            <clipPath id="stamp">
+                <path d={lambda} transform={stamp(LID)} />
+            </clipPath>
+            <path class="stamp" d={lambda} transform={stamp(LID)} />
+            <g clip-path="url(#stamp)">
+                <path
+                    class="stamp floor"
+                    d={lambda}
+                    transform={stamp(LID - 2.5)}
+                />
+            </g>
+        {/if}
     {/each}
 {/snippet}
 
@@ -471,6 +490,22 @@
     }
     .lit.right {
         fill: var(--color-accent);
+    }
+
+    .stamp {
+        fill: color-mix(
+            in srgb,
+            var(--color-surface-dark) 50%,
+            var(--color-accent)
+        );
+
+        &.floor {
+            fill: color-mix(
+                in srgb,
+                var(--color-surface-dark) 22%,
+                var(--color-accent)
+            );
+        }
     }
 
     .line {
