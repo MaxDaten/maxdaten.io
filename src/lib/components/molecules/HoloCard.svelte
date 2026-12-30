@@ -432,9 +432,9 @@
 
         /*
            LAYER 1 (Top): The Lambda Texture
-           The λ of the Haskell logo, bright to catch color-dodge strongly.
+           The same λ as on the platform's cube in ServiceStack, bright to catch color-dodge strongly.
         */
-        --pattern-lambda: url("data:image/svg+xml,%3Csvg width='20' height='20' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath transform='translate(-.35 4.2) scale(1.3)' d='M4 12 8 6 4 0h3l8 12h-3L9.5 8.25 7 12z' fill='rgba(255,255,255,0.36)'/%3E%3C/svg%3E");
+        --pattern-lambda: url("data:image/svg+xml,%3Csvg width='20' height='20' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath transform='translate(4.9 4.2) scale(1.3)' d='M2 0L5 0L10.9 12L7.9 12L5.5 7.1L3 12L0 12L4 4.3L3.1 2.4L2 2.4z' fill='rgba(255,255,255,0.36)'/%3E%3C/svg%3E");
 
         /*
            LAYER 2 (Bottom): The Iridescent Spectrum

@@ -333,19 +333,19 @@ orange. Layers, bottom to top: an unbroken, regular pattern of rhombic facets, c
 the logo, very faint, whose three directions each take the light and the foil colours differently as
 the card tilts; content (the portrait, the name in uppercase Space Grotesk, the job title, an
 ability box with an orange left rule); an iridescent foil (Forge Orange turning into Ambient Violet
-and back, with a glint of Ice White, over a 17px pattern of the Haskell logo's λ, color-dodge, 10%
-at rest and 44% while the card tilts); the reflection; a soft white glare that follows the cursor;
-an inner orange ambient glow; and a sheen border whose angle follows the cursor. The profile card is
-barely worn: the corners are rubbed down to pale cardboard, and a few hairline scratches in the foil
-show only close to the light, never across the text. Its matt parts, the ability box and the plates,
-have a faint linen weave with a trace of sparse, pale glitter. The light is fixed: only near two
-tilts, one to each side, does the foil throw it back, as a white streak edged in the same hues and
-Spark Yellow that slides across the card against the turn. In between and at rest there is no
-streak. Text is printed above the foil: white text in a dark halo, muted and accent text on a matt
-plate, so it keeps AA contrast in the flash; the portrait takes the foil at half strength. On
-desktop it tilts in 3D toward the pointer; on mobile it turns with its way through the viewport and
-flashes once on the way in and once on the way out. It follows the width of its column: the text
-keeps its size and the portrait gives way.
+and back, with a glint of Ice White, over a 17px λ pattern, color-dodge, 10% at rest and 44% while
+the card tilts); the reflection; a soft white glare that follows the cursor; an inner orange ambient
+glow; and a sheen border whose angle follows the cursor. The profile card is barely worn: the
+corners are rubbed down to pale cardboard, and a few hairline scratches in the foil show only close
+to the light, never across the text. Its matt parts, the ability box and the plates, have a faint
+linen weave with a trace of sparse, pale glitter. The light is fixed: only near two tilts, one to
+each side, does the foil throw it back, as a white streak edged in the same hues and Spark Yellow
+that slides across the card against the turn. In between and at rest there is no streak. Text is
+printed above the foil: white text in a dark halo, muted and accent text on a matt plate, so it
+keeps AA contrast in the flash; the portrait takes the foil at half strength. On desktop it tilts in
+3D toward the pointer; on mobile it turns with its way through the viewport and flashes once on the
+way in and once on the way out. It follows the width of its column: the text keeps its size and the
+portrait gives way.
 
 ### Hero Badge
 
@@ -360,10 +360,10 @@ corner and a faint forge glow in the upper-right (radial light, not a surface).
 
 On the left, an isometric stack of three layers, one per service: a window with a button being
 clicked (product), the delivery loop, and equal building blocks, the middle one lit and stamped with
-a λ (platform). The slabs are frosted glass: what lies behind them shines through as a soft blur.
-Every element of the drawing stands for something in the text beside it; nothing is confetti. Faces
-are three tones of Console Raised warmed with Forge Ember, edges are ember, and orange marks the one
-active part per layer.
+the λ of the card (platform). The slabs are frosted glass: what lies behind them shines through as a
+soft blur. Every element of the drawing stands for something in the text beside it; nothing is
+confetti. Faces are three tones of Console Raised warmed with Forge Ember, edges are ember, and
+orange marks the one active part per layer.
 
 On the right, the services are callouts, as in a technical drawing: a 2px wire leaves the corner of
 each layer, crosses the gap and becomes the rule under the service's title, with one or two
