@@ -56,6 +56,18 @@
     {/snippet}
 </Story>
 
+<Story name="Worn">
+    {#snippet template()}
+        <div style="max-width: 320px; margin: 40px auto;">
+            <HoloCard worn>
+                <p style="color: var(--color-text); min-height: 360px;">
+                    Rubbed edges; move the pointer to see the scratches.
+                </p>
+            </HoloCard>
+        </div>
+    {/snippet}
+</Story>
+
 <Story name="Simple Content">
     {#snippet template()}
         <div style="max-width: 300px; margin: 40px auto;">

@@ -1,5 +1,7 @@
 <script lang="ts">
+    import Glitter from '#lib/components/atoms/Glitter.svelte';
     import HoloCard from '#lib/components/molecules/HoloCard.svelte';
+    import linen from '#lib/assets/images/card/linen.webp';
     import MeSrc from '#lib/assets/images/authors/jloos-v2.jpeg?enhanced';
     import { YEARS_OF_EXPERIENCE } from '#lib/data/experience.js';
     import { getContext } from 'svelte';
@@ -12,12 +14,12 @@
 <!-- The profile trading card. Its parent should set `container-type: inline-size` so the card
      can follow its width. -->
 <!-- The card face is English on both home pages; only the ability description is translated. -->
-<HoloCard>
-    <div class="trading-card" lang="en">
+<HoloCard worn>
+    <div class="trading-card" lang="en" style:--linen={`url("${linen}")`}>
         <div class="card-header" data-holo-shield>
             <span class="card-title">MAXDATEN.IO</span>
             <!-- One level per year in IT. -->
-            <span class="card-level">LVL {YEARS_OF_EXPERIENCE}</span>
+            <span class="card-level"><Glitter />LVL {YEARS_OF_EXPERIENCE}</span>
         </div>
         <div class="avatar-container">
             <!-- Largest element above the fold (LCP): fetch it first. -->
@@ -48,6 +50,7 @@
         </div>
         <!-- Shielded from the foil: the shimmer only glows faintly behind the ability text. -->
         <div class="ability-box" data-holo-shield>
+            <Glitter />
             <div class="ability-header">
                 <span class="pro-badge">PRO</span>
                 <span class="ability-name">Enterprise Rollouts</span>
@@ -57,7 +60,9 @@
             </p>
         </div>
         <div class="card-footer" data-holo-shield>
-            <span class="card-edition">#001 &middot; HAMBURG, DE</span>
+            <span class="card-edition"
+                ><Glitter />#001 &middot; HAMBURG, DE</span
+            >
         </div>
     </div>
 </HoloCard>
@@ -84,9 +89,14 @@
     /* Muted and accent text needs more than a halo: a matt plate, barely seen until the foil lights up. */
     .card-level,
     .card-edition {
+        position: relative;
+        isolation: isolate;
         padding: 0 var(--space-inline);
         border-radius: var(--radius-tag);
-        background: var(--holo-plate);
+        /* Linen finish, as on playing cards: matt parts have a weave where the foil has a shine. */
+        background:
+            var(--linen) 0 0 / 60px,
+            var(--holo-plate);
     }
 
     .card-header {
@@ -153,6 +163,7 @@
     .ability-box {
         /* The well over the mostly opaque card base, which dims the foil beneath to a faint glow. */
         background:
+            var(--linen) 0 0 / 60px,
             linear-gradient(var(--color-well), var(--color-well)),
             var(--holo-shield-base);
         border-radius: var(--radius-tag);

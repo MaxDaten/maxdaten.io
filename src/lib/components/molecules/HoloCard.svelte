@@ -1,14 +1,19 @@
 <script lang="ts">
-    import type { Snippet } from 'svelte';
+    import { setContext, type Snippet } from 'svelte';
     import { Spring, prefersReducedMotion } from 'svelte/motion';
     import { MediaQuery } from 'svelte/reactivity';
+    import Facets from '#lib/components/atoms/Facets.svelte';
     import { facing, FOIL_ANGLE, reflection } from '#lib/utils/foil-light.js';
+    import scratches from '#lib/assets/images/card/scratches.svg';
+    import wornEdges from '#lib/assets/images/card/worn-edges.webp';
 
     interface Props {
         children: Snippet;
+        /** Handled for years: rubbed edges, and hairline scratches that show in the light. */
+        worn?: boolean;
     }
 
-    let { children }: Props = $props();
+    let { children, worn = false }: Props = $props();
 
     const MAX_TILT = 14;
     // Scrolling tilts the card by up to 10deg, but most of that while it is half off-screen. It also
@@ -75,6 +80,14 @@
     );
     // The springs overshoot on the way back to rest; light has no negative.
     let lit = $derived(Math.min(Math.max(springGlare.current.o, 0), 1));
+
+    // For content that catches the light itself, like Facets and Glitter. Reading it there restyles only that
+    // element, where a custom property on the card would restyle all of its text.
+    setContext('holo-light', () => ({
+        x: springGlare.current.x,
+        y: springGlare.current.y,
+        lit,
+    }));
 
     // Reference to the card element for scroll calculations
     let sceneElement = $state<HTMLElement | null>(null);
@@ -260,6 +273,9 @@
             ? `${springTranslate.current}%`
             : undefined}
     >
+        <!-- The cut of the foil, on the card base and under everything -->
+        <Facets />
+
         <!-- 1. The Content (Base Layer) -->
         <div class="card-content">
             {@render children()}
@@ -287,6 +303,22 @@
             style:--streak="{light.at}%"
             style:--flash={lit * light.flash}
         ></div>
+
+        {#if worn}
+            <!-- Wear: scratches in the foil, and edges rubbed down to the cardboard -->
+            <div
+                class="scratches"
+                style:background-image={`url("${scratches}")`}
+                style:--glare-x="{springGlare.current.x}%"
+                style:--glare-y="{springGlare.current.y}%"
+                style:--lit={lit}
+                style:--flash={lit * light.flash}
+            ></div>
+            <div
+                class="worn-edges"
+                style:border-image-source={`url("${wornEdges}")`}
+            ></div>
+        {/if}
 
         <!-- 4. The Glare (soft light that follows the pointer) -->
         <div
@@ -472,6 +504,37 @@
         /* Light only ever adds: no edge of the streak may darken the foil */
         mix-blend-mode: screen;
         opacity: calc(0.8 * var(--flash));
+    }
+
+    /* --- Wear --- */
+    /* Under shielded content (3) like the foil it is in, so no scratch crosses the text. It catches
+       the light only close to the glare. */
+    .scratches {
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+        pointer-events: none;
+        background-size: 100% 100%;
+        mix-blend-mode: screen;
+        mask-image: radial-gradient(
+            circle at var(--glare-x) var(--glare-y),
+            #000 10%,
+            rgba(0, 0, 0, 0.25) 60%
+        );
+        opacity: calc(0.04 + 0.3 * var(--lit) + 0.16 * var(--flash));
+    }
+
+    /* The picture is twice the size of the card. Only the straight stretches follow its width, the
+       corners keep their shape. */
+    .worn-edges {
+        position: absolute;
+        inset: 0;
+        z-index: 3;
+        pointer-events: none;
+        border: 48px solid transparent;
+        border-image-slice: 96;
+        border-image-repeat: stretch;
+        opacity: 0.5;
     }
 
     /* --- The Glare Layer (White washout) --- */
