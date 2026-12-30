@@ -2,7 +2,9 @@
     import Glitter from '#lib/components/atoms/Glitter.svelte';
     import HoloCard from '#lib/components/molecules/HoloCard.svelte';
     import linen from '#lib/assets/images/card/linen.webp';
-    import MeSrc from '#lib/assets/images/authors/jloos-v2.jpeg?enhanced';
+    // The portrait from the hair to the λ, with its smoke carried on to both sides: the frame is
+    // wider than tall, and only smoke is cut.
+    import MeSrc from '#lib/assets/images/authors/jloos-card.jpeg?enhanced';
     import { YEARS_OF_EXPERIENCE } from '#lib/data/experience.js';
     import { getContext } from 'svelte';
     import { t, type Locale } from '#lib/i18n/index.js';
@@ -29,7 +31,7 @@
                 alt="Jan-Philip Loos"
                 loading="eager"
                 fetchpriority="high"
-                sizes="(max-width: 767px) 90vw, 436px"
+                sizes="(max-width: 767px) 120vw, 505px"
             />
             <!-- The same image again above the foil: it covers the foiled one at 50%, so the
                  shimmer shows at half strength across the face. -->
@@ -40,7 +42,7 @@
                     alt=""
                     loading="eager"
                     fetchpriority="high"
-                    sizes="(max-width: 767px) 90vw, 436px"
+                    sizes="(max-width: 767px) 120vw, 505px"
                 />
             </div>
         </div>
@@ -68,15 +70,15 @@
 </HoloCard>
 
 <style>
-    /* Trading Card Interior - 2.5:3.5 trading card ratio */
     .trading-card {
         font-family: var(--font--mono), monospace;
         display: flex;
         flex-direction: column;
         gap: var(--space-inline);
-        /* Follows its container; the text keeps its size and the portrait gives way. */
+        /* Follows its container. With HoloCard's padding around it the whole card is 5:7, like a real
+           trading card; the text keeps its size and the portrait takes the rest. */
         width: 100cqi;
-        aspect-ratio: 5 / 7;
+        min-height: calc(140cqi + 0.8 * var(--space-block));
     }
 
     /* Printed on top of the foil, so a flash never washes the text out. */
@@ -123,23 +125,28 @@
     .avatar-container {
         position: relative;
         flex: 1;
-        min-height: 60cqi;
+        /* Any flatter, and the picture would lose its top and bottom. */
+        min-height: 62cqi;
         border-radius: var(--radius-block);
         overflow: hidden;
         background-color: rgba(var(--color-text-rgb), var(--opacity-tint));
 
         :global(.avatar-image),
         :global(.avatar-shield-image) {
+            /* Tied to the frame: a height in percent has nothing to refer to here, and the picture
+               would hang from the top edge at its full size. */
+            position: absolute;
+            inset: 0;
             width: 100%;
             height: 100%;
             object-fit: cover;
-            object-position: 50% 18%;
         }
     }
 
     /* Sits above the foil (data-holo-shield); its opacity sets how much of the foil it hides.
-       Nested so `absolute` outranks HoloCard's shield rule. */
-    .avatar-container .avatar-shield {
+       The attribute makes `absolute` outrank HoloCard's shield rule, whichever stylesheet comes
+       last. */
+    .avatar-container .avatar-shield[data-holo-shield] {
         position: absolute;
         inset: 0;
         opacity: var(--holo-shield-strength);
@@ -149,6 +156,7 @@
         font-family: var(--font-logo), sans-serif;
         font-size: var(--text-card-name);
         font-weight: 700;
+        line-height: var(--text-heading-leading);
         text-transform: uppercase;
         color: var(--color-text);
         letter-spacing: 0.05em;
@@ -157,6 +165,7 @@
     .card-role {
         /* One line of monospace, down to the smallest readable size. */
         font-size: clamp(var(--text-caption), 100cqi / 23, var(--text-small));
+        line-height: var(--leading-title);
         color: var(--color-text);
     }
 
