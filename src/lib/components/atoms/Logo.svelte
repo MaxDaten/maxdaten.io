@@ -52,8 +52,6 @@
     .logo {
         display: inline-block;
         height: calc(24rem / 18);
-        /* Lets the line it stands in share the baseline of the letters. */
-        vertical-align: calc(-3rem / 18);
         overflow: visible;
         transition: filter 0.2s ease-in-out;
 
@@ -120,13 +118,11 @@
     @media (max-width: 767px) {
         .logo {
             height: calc(18rem / 18);
-            vertical-align: calc(-2.25rem / 18);
         }
     }
     @media (max-width: 359px) {
         .logo {
             height: calc(16rem / 18);
-            vertical-align: calc(-2rem / 18);
         }
     }
 </style>

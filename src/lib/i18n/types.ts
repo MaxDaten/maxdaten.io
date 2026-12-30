@@ -12,8 +12,11 @@ export interface TranslationKeys {
     'hero.abilityDescription': string;
 
     // Navigation
+    'nav.services': string;
+    'nav.work': string;
     'nav.blog': string;
     'nav.gems': string;
+    'nav.menu': string;
     'nav.skipToContent': string;
 
     // Footer

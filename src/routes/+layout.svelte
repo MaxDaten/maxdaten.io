@@ -62,7 +62,7 @@
         <a class="skip-link" href="#main-content"
             >{t(locale, 'nav.skipToContent')}</a
         >
-        <Header showBackground={true} />
+        <Header />
 
         <main id="main-content" class="fill-height" tabindex="-1">
             {@render children?.()}

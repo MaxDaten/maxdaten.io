@@ -50,4 +50,12 @@
     /* Keyboard focus ring (WCAG 2.4.13: at least 2px, offset off the control) */
     --size-focus-ring: 2px;
     --space-focus-offset: 2px;
+
+    /* The floating header: its height, its distance from the top edge, and where the page is clear
+     * of it. */
+    --size-header: 60px;
+    --space-header-top: var(--raw-space-16);
+    --space-header-clear: calc(
+        var(--space-header-top) + var(--size-header) + var(--raw-space-8)
+    );
 }

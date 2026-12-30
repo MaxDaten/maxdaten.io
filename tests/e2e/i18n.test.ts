@@ -175,44 +175,19 @@ test.describe('i18n — English home page (/en/)', () => {
 });
 
 test.describe('i18n — Language switcher', () => {
-    test('shows DE|EN toggle on home page', async ({ page }) => {
-        await page.goto('/');
-        const switcher = page.locator('.language-switcher');
-        await expect(switcher).toBeVisible();
-        await expect(switcher.locator('a[hreflang="de"]')).toHaveText('DE');
-        await expect(switcher.locator('a[hreflang="en"]')).toHaveText('EN');
-    });
-
-    test('highlights DE as active on German home page', async ({ page }) => {
-        await page.goto('/');
-        const deLink = page.locator('.language-switcher a[hreflang="de"]');
-        await expect(deLink).toHaveClass(/active/);
-    });
-
-    test('highlights EN as active on English home page', async ({ page }) => {
-        await page.goto('/en');
-        const enLink = page.locator('.language-switcher a[hreflang="en"]');
-        await expect(enLink).toHaveClass(/active/);
-    });
-
-    for (const [path, active, other] of [
-        ['/', 'de', 'en'],
-        ['/en', 'en', 'de'],
+    for (const [path, other, text, name] of [
+        ['/', 'en', 'EN', 'English'],
+        ['/en', 'de', 'DE', 'Deutsch'],
+        ['/blog', 'de', 'DE', 'Deutsch'],
     ]) {
-        test(`announces ${active} as current on ${path}`, async ({ page }) => {
+        test(`offers ${name} on ${path}`, async ({ page }) => {
             await page.goto(path);
             const switcher = page.locator('.language-switcher');
-            await expect(
-                switcher.locator(`a[hreflang="${active}"]`)
-            ).toHaveAttribute('aria-current', 'true');
-            await expect(
-                switcher.locator(`a[hreflang="${other}"]`)
-            ).not.toHaveAttribute('aria-current', /./);
-            // The "|" between the links is decoration, not content.
-            await expect(switcher.locator('.separator')).toHaveAttribute(
-                'aria-hidden',
-                'true'
-            );
+            await expect(switcher).toHaveCount(1);
+            await expect(switcher).toBeVisible();
+            await expect(switcher).toHaveText(text);
+            await expect(switcher).toHaveAttribute('hreflang', other);
+            await expect(switcher).toHaveAccessibleName(name);
         });
     }
 });
@@ -319,16 +294,11 @@ test.describe('i18n — home page services and results', () => {
 test('outside production the language switcher stays on this host', async ({
     page,
 }) => {
-    await page.goto('/en');
     const switcher = page.locator('.language-switcher');
-    await expect(switcher.locator('a[hreflang="de"]')).toHaveAttribute(
-        'href',
-        '/'
-    );
-    await expect(switcher.locator('a[hreflang="en"]')).toHaveAttribute(
-        'href',
-        '/en'
-    );
+    await page.goto('/en');
+    await expect(switcher).toHaveAttribute('href', '/');
+    await page.goto('/');
+    await expect(switcher).toHaveAttribute('href', '/en');
 });
 
 test.describe('Home links', () => {

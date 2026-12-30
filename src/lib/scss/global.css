@@ -51,6 +51,8 @@ body {
 html {
     /* 18px at the browser default of 16px, and scales with the reader's own setting */
     font-size: 112.5%;
+    /* Jumps and keyboard focus stop below the floating header. */
+    scroll-padding-top: calc(var(--space-header-clear) + var(--space-inline));
     width: 100%;
 }
 

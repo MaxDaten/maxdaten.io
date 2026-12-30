@@ -211,9 +211,6 @@ test.describe('keyboard and labelling', () => {
             page,
         }) => {
             await page.goto(path);
-            await expect(
-                page.locator('header').getByRole('link', { name: rss })
-            ).toBeVisible();
             const footer = page.locator('footer');
             await expect(footer.getByRole('link', { name: rss })).toBeVisible();
             await expect(

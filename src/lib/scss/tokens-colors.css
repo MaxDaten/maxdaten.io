@@ -135,6 +135,12 @@
     --color-surface-rgb: var(--raw-color-gray-900-rgb);
     --color-surface-elevated: var(--raw-color-gray-800);
     --color-surface-dark: var(--raw-color-gray-850);
+    /* The page seen through frosted glass; only with a backdrop blur, or text shines through. Dense
+     * enough for orange text while a white picture passes below. */
+    --color-glass: rgba(
+        var(--raw-color-gray-900-rgb),
+        var(--raw-opacity-heavy)
+    );
     /* Translucent black well behind badges and the card ability box. */
     --color-well: rgba(var(--raw-color-black-rgb), var(--raw-opacity-muted));
     /* Faint white hairline: dividers and top highlights inside cards. */
