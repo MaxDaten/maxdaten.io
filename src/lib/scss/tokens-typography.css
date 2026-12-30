@@ -49,6 +49,11 @@
     --text-large: var(--raw-text-lg);
     /* The hero headline at its largest; it shrinks to keep each sentence on one line. */
     --text-hero: var(--raw-text-5xl);
+    /* The question that closes the home page: poster size, on two lines. */
+    --text-poster: min(
+        max(min(calc(40rem / 18), 10.6vw), 6.4vw),
+        calc(80rem / 18)
+    );
     /* The profile headline; the compact step applies below 768px. */
     --text-display: var(--raw-text-4xl);
     --text-display-compact: var(--raw-text-3xl);

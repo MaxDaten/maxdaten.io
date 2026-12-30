@@ -59,7 +59,7 @@ export const de: TranslationKeys = {
         'Ein gedrucktes Buch auf dem Smartphone weiterlesen. German Design Award 2018. Daneben haben wir bei Briends zu Produktentwicklung und technischem Produktmanagement beraten.',
 
     // Closing call to action (home page)
-    'closing.title': 'Was haben Sie vor?',
+    'closing.title': 'Wofür brauchen Sie Wochen?',
 
     // Meta / SEO
     'meta.title': 'Platform & Product Engineer, Hamburg | Jan-Philip Loos',

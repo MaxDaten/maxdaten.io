@@ -290,7 +290,10 @@ test.describe('i18n — home page services and results', () => {
         await expect(page.getByText('Klingel Gruppe')).toBeVisible();
         await expect(page.getByText('2021–2023')).toBeVisible();
         await expect(
-            page.getByRole('heading', { level: 2, name: 'What do you want' })
+            page.getByRole('heading', {
+                level: 2,
+                name: 'What takes weeks to change?',
+            })
         ).toBeVisible();
     });
 
@@ -306,6 +309,12 @@ test.describe('i18n — home page services and results', () => {
             page.getByRole('heading', {
                 level: 2,
                 name: 'Ausgewählte Projekte',
+            })
+        ).toBeVisible();
+        await expect(
+            page.getByRole('heading', {
+                level: 2,
+                name: 'Wofür brauchen Sie Wochen?',
             })
         ).toBeVisible();
     });
