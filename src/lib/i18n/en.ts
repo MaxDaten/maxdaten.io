@@ -43,10 +43,10 @@ export const en: TranslationKeys = {
         'What your teams need to build and run software, at the size you need today. Ready to scale when you are.',
     'services.delivery.title': 'Continuous Delivery',
     'services.delivery.text':
-        'One automated path to production, with tests you can trust. Every merge can go live.',
+        'Improvements reach your users in hours, not weeks. Small, tested releases keep the risk low.',
     'services.product.title': 'Modern Product Engineering',
     'services.product.text':
-        'Small steps, shipped early and checked with real users. From the first idea to a product in use.',
+        'Understand the problem, ship a small solution, learn from real users. The whole cycle in one team.',
     'results.title': 'Selected work',
     'results.klingel.title': '100M+ requests a day',
     'results.klingel.text':

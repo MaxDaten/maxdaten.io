@@ -43,10 +43,10 @@ export const de: TranslationKeys = {
         'Was Ihre Teams brauchen, um Software zu entwickeln und zu betreiben. Nicht mehr als heute nötig, bei Bedarf skalierbar.',
     'services.delivery.title': 'Continuous Delivery',
     'services.delivery.text':
-        'Ein automatisierter Weg in die Produktion, mit Tests, auf die Verlass ist. Jeder Merge kann live gehen.',
+        'Verbesserungen erreichen Ihre Nutzer in Stunden statt Wochen. Kleine, getestete Releases halten das Risiko gering.',
     'services.product.title': 'Moderne Produktentwicklung',
     'services.product.text':
-        'Kleine Schritte, früh ausgeliefert und mit echten Nutzern geprüft. Von der ersten Idee bis zum Produkt im Einsatz.',
+        'Das Problem verstehen, eine kleine Lösung ausliefern, von echten Nutzern lernen. Der ganze Kreislauf in einem Team.',
     'results.title': 'Ausgewählte Projekte',
     'results.klingel.title': 'Über 100 Mio. Requests am Tag',
     'results.klingel.text':
