@@ -360,8 +360,9 @@ that slides across the card against the turn. In between and at rest there is no
 printed above the foil: white text in a dark halo, muted and accent text on a matt plate, so it
 keeps AA contrast in the flash; the portrait takes the foil at half strength. On desktop it tilts in
 3D toward the pointer; on mobile it turns with its way through the viewport and flashes once on the
-way in and once on the way out. It follows the width of its column: the text keeps its size and the
-portrait gives way.
+way in and once on the way out. It follows the width of its column and stays 5:7: the text keeps its
+size and the portrait takes the rest, always from the hair to the λ on the hoodie; only the smoke at
+its sides is cut.
 
 ### Hero Badge
 

@@ -309,6 +309,44 @@ for (const width of [320, 344, 360, 390, 1280]) {
     });
 }
 
+for (const width of [320, 390, 768, 920, 1280]) {
+    test(`the card is 5:7 and shows the whole portrait at ${width}px`, async ({
+        page,
+    }) => {
+        await page.setViewportSize({ width, height: 900 });
+        await page.goto('/en');
+        // offset sizes throughout, because the card may be tilted
+        const card = await page
+            .locator('.holo-card')
+            .evaluate(
+                (el) =>
+                    (el as HTMLElement).offsetWidth /
+                    (el as HTMLElement).offsetHeight
+            );
+        expect(card).toBeCloseTo(5 / 7, 2);
+
+        const images = page.locator('.avatar-container img');
+        await expect(images).toHaveCount(2);
+        for (const image of await images.all()) {
+            await expect(image).toHaveJSProperty('complete', true);
+            const { frame, box, picture } = await image.evaluate((el) => {
+                const img = el as HTMLImageElement;
+                return {
+                    frame: img.closest<HTMLElement>('.avatar-container')!
+                        .offsetHeight,
+                    box: img.offsetHeight,
+                    picture:
+                        (img.offsetWidth * img.naturalHeight) /
+                        img.naturalWidth,
+                };
+            });
+            expect(box).toBe(frame);
+            // Flatter than its frame, the picture is cut at the sides only.
+            expect(picture).toBeLessThanOrEqual(frame);
+        }
+    });
+}
+
 test.describe('floating header', () => {
     test('stays in view, stops jumps below itself and marks the section', async ({
         page,
