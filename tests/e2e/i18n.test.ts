@@ -281,9 +281,7 @@ test.describe('i18n — home page services and results', () => {
                 name: 'Modern Product Engineering',
             })
         ).toBeVisible();
-        await expect(
-            page.getByText(/shipped early and checked with real users/)
-        ).toBeVisible();
+        await expect(page.getByText(/learn from real users/)).toBeVisible();
         await expect(
             page.getByRole('heading', { level: 2, name: 'Selected work' })
         ).toBeVisible();
@@ -302,9 +300,7 @@ test.describe('i18n — home page services and results', () => {
         await expect(
             page.getByRole('heading', { level: 2, name: 'Leistungen' })
         ).toBeVisible();
-        await expect(
-            page.getByText(/früh ausgeliefert und mit echten Nutzern geprüft/)
-        ).toBeVisible();
+        await expect(page.getByText(/von echten Nutzern lernen/)).toBeVisible();
         await expect(
             page.getByRole('heading', {
                 level: 2,
