@@ -152,7 +152,7 @@ test.describe('keyboard and labelling', () => {
         });
     }
 
-    test('every control shows the orange focus ring at full strength', async ({
+    test('every control shows the focus ring at full strength', async ({
         page,
     }) => {
         for (const path of ['/en', await firstPostPath(page)]) {
@@ -180,6 +180,10 @@ test.describe('keyboard and labelling', () => {
                         style: style.outlineStyle,
                         width: parseFloat(style.outlineWidth),
                         color: style.outlineColor,
+                        // Orange on the dark page; dark on the orange closing band.
+                        expected: el.closest('#closing')
+                            ? 'rgb(28, 30, 38)'
+                            : 'rgb(255, 128, 0)',
                         opacity,
                     };
                 });
@@ -189,7 +193,7 @@ test.describe('keyboard and labelling', () => {
                 if (
                     ring.style !== 'solid' ||
                     ring.width < 2 ||
-                    ring.color !== 'rgb(255, 128, 0)' ||
+                    ring.color !== ring.expected ||
                     ring.opacity < 0.9
                 )
                     failures.push(`${path}: ${JSON.stringify(ring)}`);

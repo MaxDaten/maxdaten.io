@@ -59,7 +59,7 @@ export const en: TranslationKeys = {
         'Continue a printed book on your phone. German Design Award 2018. At Briends, we also consulted on product development and technical product management.',
 
     // Closing call to action (home page)
-    'closing.title': 'What do you want to build?',
+    'closing.title': 'What takes weeks to change?',
 
     // Meta / SEO
     'meta.title': 'Platform & Product Engineer, Hamburg | Jan-Philip Loos',

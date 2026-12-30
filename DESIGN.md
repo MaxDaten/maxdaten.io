@@ -83,6 +83,11 @@ components:
         textColor: '{colors.midnight-console}'
         rounded: '{rounded.button}'
         padding: '12px 16px'
+    button-dark:
+        backgroundColor: '{colors.midnight-console}'
+        textColor: '{colors.paper-white}'
+        rounded: '{rounded.button}'
+        padding: '12px 16px'
     button-understated:
         backgroundColor: 'rgba(255, 128, 0, 0.1)'
         textColor: '{colors.forge-orange}'
@@ -203,7 +208,7 @@ exist only inside callouts.
 
 **The One Forge Rule.** Forge Orange is the only accent. No second brand hue competes with it;
 status colors live inside callouts and nowhere else, and the ambient hues exist only as blurred
-light behind the page.
+light behind the page. It fills a surface only once, in the Closing Band.
 
 **The Small-Text Rule.** Orange text below 18px on an orange-tinted surface uses Forge Orange Text,
 not Forge Orange.
@@ -222,6 +227,7 @@ root size is 18px, so 1rem = 18px.
 - **Hero** (700, up to 61px, 1.1, -0.02em): the hero headline only, two sentences, one line each. It
   scales with its column (`--measure` holds the longer sentence's length in ems, per language), so
   neither sentence wraps. The second sentence is Forge Orange.
+- **Poster** (700, 34px to 80px, 1, -0.035em): the question in the Closing Band, on two lines.
 - **Display** (700, 49px, 1.1): the profile headline; 39px below 768px.
 - **Section** (700, 39px, 1.1): home page section titles; 31px below 768px. **Item title** (700,
   25px): services and results inside them.
@@ -288,6 +294,8 @@ Confident and luminous: bold labels on near-pill shapes that answer hover with a
 - **Shape:** near-pill (24px).
 - **Primary (solid):** Forge Orange fill, Midnight Console 700 label, 12px × 16px padding at medium;
   the booking call to action.
+- **Dark:** Midnight Console fill, Paper White label; only on the orange Closing Band, where the
+  focus ring is Midnight Console too.
 - **Hover / Focus:** solid and understated gain the Halo; transitions run 0.2s ease-in-out.
 - **Understated:** a 10% orange tint with an orange label.
 - **Ghost:** transparent with a 30% hairline in the button color (white for secondary actions such
@@ -381,12 +389,20 @@ level; the product's does from the start. As a layer arrives, a soft light runs 
 The turn is tied to the scroll and runs backwards too. It is the section's only scroll motion:
 titles and texts stay still. Under reduced motion the stack rests open.
 
+### Closing Band
+
+The end of the home page, and the one place Forge Orange fills a surface. It runs the full width of
+the screen and sits directly on the footer. The question in poster size and the dark booking button
+line up with the page's text column. On the right the card's portrait runs to the edge of the
+screen; orange dots, dense at the lower left and gone by the middle, carry the band into the picture
+like a print raster. Below 768px the portrait sits under the words. Nothing moves.
+
 ## Do's and Don'ts
 
 ### Do:
 
 - **Do** keep every surface on Midnight Console or one tonal step from it (Console Raised, Console
-  Deep, 30% black wells).
+  Deep, 30% black wells). The Closing Band is the exception.
 - **Do** express interaction with light: the Halo on buttons, the Outline glow on cards, the text
   glow on links.
 - **Do** set metadata in JetBrains Mono, narrative copy in Inter, and names and headlines in Space

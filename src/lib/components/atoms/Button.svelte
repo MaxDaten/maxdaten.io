@@ -4,7 +4,7 @@
     import type { ClassValue } from 'svelte/elements';
 
     interface Props {
-        color?: 'primary' | 'secondary';
+        color?: 'primary' | 'secondary' | 'dark';
         style?: 'solid' | 'understated' | 'clear' | 'ghost';
         size?: 'small' | 'medium' | 'large';
         href?: string | undefined;
@@ -105,6 +105,12 @@
         &.color--secondary {
             --main-color: var(--color-text-rgb);
             --contrast-color: var(--color-surface);
+        }
+
+        /* For orange surfaces. */
+        &.color--dark {
+            --main-color: var(--color-surface-rgb);
+            --contrast-color: var(--color-text);
         }
 
         &.style--solid {
