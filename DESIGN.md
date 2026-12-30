@@ -329,18 +329,23 @@ icon in the status color and 14px body copy.
 ### Holo Profile Card
 
 The collectible. A 5:7 trading card on a dark slate base with an 11px inset printed border in 10%
-orange. Layers, bottom to top: content (the portrait, the name in uppercase Space Grotesk, the job
-title, an ability box with an orange left rule); an iridescent foil (Forge Orange turning into
-Ambient Violet and back, with a glint of Ice White, over a 17px λ pattern, color-dodge, 10% at rest
-and 44% while the card tilts); the reflection; a soft white glare that follows the cursor; an inner
-orange ambient glow; and a sheen border whose angle follows the cursor. The light is fixed: only
-near two tilts, one to each side, does the foil throw it back, as a white streak edged in the same
-hues and Spark Yellow that slides across the card against the turn. In between and at rest there is
-no streak. Text is printed above the foil: white text in a dark halo, muted and accent text on a
-matt plate, so it keeps AA contrast in the flash; the portrait takes the foil at half strength. On
-desktop it tilts in 3D toward the pointer; on mobile it turns with its way through the viewport and
-flashes once on the way in and once on the way out. It follows the width of its column: the text
-keeps its size and the portrait gives way.
+orange. Layers, bottom to top: an unbroken, regular pattern of rhombic facets, cut like the cube in
+the logo, very faint, whose three directions each take the light and the foil colours differently as
+the card tilts; content (the portrait, the name in uppercase Space Grotesk, the job title, an
+ability box with an orange left rule); an iridescent foil (Forge Orange turning into Ambient Violet
+and back, with a glint of Ice White, over a 17px λ pattern, color-dodge, 10% at rest and 44% while
+the card tilts); the reflection; a soft white glare that follows the cursor; an inner orange ambient
+glow; and a sheen border whose angle follows the cursor. The profile card is barely worn: the
+corners are rubbed down to pale cardboard, and a few hairline scratches in the foil show only close
+to the light, never across the text. Its matt parts, the ability box and the plates, have a faint
+linen weave with a trace of sparse, pale glitter. The light is fixed: only near two tilts, one to
+each side, does the foil throw it back, as a white streak edged in the same hues and Spark Yellow
+that slides across the card against the turn. In between and at rest there is no streak. Text is
+printed above the foil: white text in a dark halo, muted and accent text on a matt plate, so it
+keeps AA contrast in the flash; the portrait takes the foil at half strength. On desktop it tilts in
+3D toward the pointer; on mobile it turns with its way through the viewport and flashes once on the
+way in and once on the way out. It follows the width of its column: the text keeps its size and the
+portrait gives way.
 
 ### Hero Badge
 
