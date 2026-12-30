@@ -333,9 +333,9 @@ beside the logo, its calendar icon stands in. The footer keeps the Forge Ember w
 The logo is drawn, not typed: the name in Paper White, "io" in Signal Orange, and the lit cube of
 the platform layer as the dot. The cube stands on the baseline where it is half as wide, so its tip
 hangs a little below. Links and booking button share one baseline; the larger logo is centred in the
-bar by its own height. On load a light runs over the name once and the cube drops into place; the
-name is readable throughout. The cube alone is the favicon; on home screens it sits on the page
-background.
+bar by eye, which goes by its small letters. On load a light runs over the name once and the cube
+drops into place; the name is readable throughout. The cube alone is the favicon; on home screens it
+sits on the page background.
 
 ### Callouts
 

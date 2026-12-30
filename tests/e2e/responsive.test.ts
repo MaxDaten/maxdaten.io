@@ -270,12 +270,15 @@ for (const width of [320, 344, 360, 390, 1280]) {
         await page.goto('/en');
         await page.evaluate(() => document.fonts.ready);
         const { offset, links } = await page.evaluate(() => {
-            const middle = (selector: string) => {
-                const box = document
-                    .querySelector(selector)!
-                    .getBoundingClientRect();
-                return box.top + box.height / 2;
-            };
+            const bar = document
+                .querySelector('header nav')!
+                .getBoundingClientRect();
+            // Half the height of the logo's small letters, in its own units.
+            const letters = new DOMPoint(0, -247).matrixTransform(
+                document
+                    .querySelector<SVGSVGElement>('header svg.logo')!
+                    .getScreenCTM()!
+            ).y;
             const baseline = (link: Element) => {
                 // An empty inline block rests on the baseline of the text it follows.
                 const probe = document.createElement('span');
@@ -286,7 +289,7 @@ for (const width of [320, 344, 360, 390, 1280]) {
                 return probe.getBoundingClientRect().bottom;
             };
             return {
-                offset: middle('header svg.logo') - middle('header nav'),
+                offset: letters - (bar.top + bar.height / 2),
                 // The menu is closed on phones, and the narrowest button is an icon.
                 links: [
                     ...document.querySelectorAll(
@@ -304,7 +307,9 @@ for (const width of [320, 344, 360, 390, 1280]) {
         expect(links).toHaveLength(width > 900 ? 6 : width < 360 ? 0 : 1);
         for (const link of links)
             expect(Math.abs(link - links[0])).toBeLessThan(1);
-        expect(Math.abs(offset)).toBeLessThan(1);
+        // Those of the links hang 1.4px below the middle, because of their capitals.
+        expect(offset).toBeGreaterThanOrEqual(0);
+        expect(offset).toBeLessThan(1.4);
         expect(await offscreenControls(page)).toEqual([]);
     });
 }
