@@ -359,11 +359,11 @@ with the header bar's 60° ember gradient and hairline, Ambient Violet pooled in
 corner and a faint forge glow in the upper-right (radial light, not a surface).
 
 On the left, an isometric stack of three layers, one per service: a window with a button being
-clicked (product), the delivery loop, and equal building blocks with the middle one lit (platform).
-The slabs are frosted glass: what lies behind them shines through as a soft blur. Every element of
-the drawing stands for something in the text beside it; nothing is confetti. Faces are three tones
-of Console Raised warmed with Forge Ember, edges are ember, and orange marks the one active part per
-layer.
+clicked (product), the delivery loop, and equal building blocks, the middle one lit and stamped with
+a λ (platform). The slabs are frosted glass: what lies behind them shines through as a soft blur.
+Every element of the drawing stands for something in the text beside it; nothing is confetti. Faces
+are three tones of Console Raised warmed with Forge Ember, edges are ember, and orange marks the one
+active part per layer.
 
 On the right, the services are callouts, as in a technical drawing: a 2px wire leaves the corner of
 each layer, crosses the gap and becomes the rule under the service's title, with one or two
