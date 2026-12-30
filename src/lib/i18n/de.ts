@@ -40,7 +40,7 @@ export const de: TranslationKeys = {
         'Ich arbeite in Ihrem Team mit und befähige es, sein Produkt selbst zu entwickeln, auszuliefern und zu betreiben.',
     'services.platform.title': 'Platform Engineering',
     'services.platform.text':
-        'Alles, was Ihre Teams für ihre Software brauchen, sofort einsatzbereit. Kein Warten auf andere Teams.',
+        'Was Ihre Teams brauchen, um Software zu entwickeln und zu betreiben. Nicht mehr als heute nötig, bei Bedarf skalierbar.',
     'services.delivery.title': 'Continuous Delivery',
     'services.delivery.text':
         'Ein automatisierter Weg in die Produktion, mit Tests, auf die Verlass ist. Jeder Merge kann live gehen.',

@@ -40,7 +40,7 @@ export const en: TranslationKeys = {
         'I work inside your team and enable it to build, ship and run its product on its own.',
     'services.platform.title': 'Platform Engineering',
     'services.platform.text':
-        'Everything your teams need to build and run software, ready to use. No waiting for another team.',
+        'What your teams need to build and run software, at the size you need today. Ready to scale when you are.',
     'services.delivery.title': 'Continuous Delivery',
     'services.delivery.text':
         'One automated path to production, with tests you can trust. Every merge can go live.',

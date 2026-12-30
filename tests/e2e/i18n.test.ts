@@ -270,7 +270,7 @@ test.describe('i18n — home page services and results', () => {
             page.getByRole('heading', { level: 2, name: 'What I do' })
         ).toBeVisible();
         await expect(
-            page.getByText(/No waiting for another team/)
+            page.getByText(/at the size you need today/)
         ).toBeVisible();
         await expect(
             page.locator('#hero').getByText(/Kubernetes.*GitOps.*Nix.*devenv/)
