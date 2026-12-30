@@ -87,6 +87,10 @@ sessions `devenv` is a shell function wrapping it.
   CSS variables.
 - `DESIGN.md` is the visual design system (tokens, components, rules); `PRODUCT.md` the product
   context. Both are read by the `impeccable` skill (pinned in `devenv.yaml`), the tool for UI work.
+- The artbook, the design canvas with every explored direction, is at
+  https://claude.ai/artifact/9N4agWuDM529EDNiFk9UXk. Its artboards are named by letter and number
+  (e.g. "J1"); look there when one is mentioned. They are explorations: `DESIGN.md` and the code say
+  what is live.
 - Components follow atoms / molecules / organisms in `src/lib/components/`.
 
 ## Conventions
