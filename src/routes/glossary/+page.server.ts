@@ -16,8 +16,9 @@ export type GlossaryEntry = TermLink & {
     _id: string;
     definition: string;
     explanation: PortableTextBlock[] | null;
-    notToConfuseWith: TermLink[] | null;
-    related: TermLink[] | null;
+    notToConfuseWith: TermLink[];
+    related: TermLink[];
+    usedIn: { title: string; slug: string }[];
     source: { title: string; url?: string | null } | null;
 };
 

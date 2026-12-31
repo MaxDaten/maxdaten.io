@@ -347,7 +347,8 @@ icon in the status color and 14px body copy.
 A term in a post keeps its text colour and gets a dotted Forge Orange underline; solid orange stays
 the sign of a link. Clicking it opens the definition in a Console Raised panel with a Forge Border
 hairline, 8px corners and 16px padding, below the term or above it where space runs out; on phones
-it spans the screen. Only the first use in a post is marked.
+it spans the screen. Only the first use in a post is marked. On the glossary page, muted lines under
+each definition link the terms it belongs with and the posts that use it.
 
 ### Holo Profile Card
 
