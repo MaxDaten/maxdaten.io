@@ -345,10 +345,15 @@ icon in the status color and 14px body copy.
 ### Glossary Terms
 
 A term in a post keeps its text colour and gets a dotted Forge Orange underline; solid orange stays
-the sign of a link. Clicking it opens the definition in a Console Raised panel with a Forge Border
-hairline, 8px corners and 16px padding, below the term or above it where space runs out; on phones
-it spans the screen. Only the first use in a post is marked. On the glossary page, muted lines under
-each definition link the terms it belongs with and the posts that use it.
+the sign of a link. Clicking it makes the underline solid and draws a short 2px wire to the
+definition, like the callouts in the Merged Band: it shows which word is explained. The definition
+is a Console Raised panel with a Forge Border hairline, 8px corners and 16px padding, and a thin
+margin in the page's colour that keeps the surrounding text off its edge. The term is set in Space
+Grotesk (20px, 600), the definition in 16px Inter; a hairline sets off the last row, which leads to
+the glossary. The panel opens below the term or above it where space runs out; on phones it spans
+the screen. Under reduced motion wire and panel appear at once. Only the first use in a post is
+marked. On the glossary page, muted lines under each definition link the terms it belongs with and
+the posts that use it.
 
 ### Holo Profile Card
 
