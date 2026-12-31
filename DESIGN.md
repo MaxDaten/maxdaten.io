@@ -352,8 +352,17 @@ margin in the page's colour that keeps the surrounding text off its edge. The te
 Grotesk (20px, 600), the definition in 16px Inter; a hairline sets off the last row, which leads to
 the glossary. The panel opens below the term or above it where space runs out; on phones it spans
 the screen. Under reduced motion wire and panel appear at once. Only the first use in a post is
-marked. On the glossary page, muted lines under each definition link the terms it belongs with and
-the posts that use it.
+marked.
+
+### Glossary Ledger
+
+The glossary page is a ledger: one row per term with the term in Space Grotesk (20px, 600), its
+definition as body text and its links in 14px, each kind after a muted label on the same line. Forge
+Border rules separate the letters, white hairlines the rows. A large Forge Orange letter stands in
+the margin and stays in view while its terms pass; a row of letters under the title jumps to them.
+The row a link lands on lights up in a 10% orange wash, which fades and leaves a 2px orange rule and
+an orange name. From 768px to 1099px the links move below the definition; on phones each row is one
+column beside its letter.
 
 ### Holo Profile Card
 
