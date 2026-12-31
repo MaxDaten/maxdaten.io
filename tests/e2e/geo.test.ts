@@ -282,9 +282,9 @@ test('/glossary links between terms go both ways', async ({ page }) => {
     await page.goto('/glossary');
     const links = await page.locator('article.entry').evaluateAll((entries) =>
         entries.flatMap((entry) =>
-            [...entry.querySelectorAll('.reference')].flatMap((line) =>
+            [...entry.querySelectorAll('dl > div')].flatMap((line) =>
                 [...line.querySelectorAll('a[href^="#"]')].map((a) => ({
-                    label: line.textContent!.split(':')[0]!.trim(),
+                    label: line.querySelector('dt')!.textContent!,
                     from: entry.id,
                     to: a.getAttribute('href')!.slice(1),
                 }))
