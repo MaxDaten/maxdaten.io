@@ -174,8 +174,22 @@ export const allGemsQuery = defineQuery(`
   }
 `);
 
+/** Whether two terms name each other in a field, in either direction. */
+const linkedBy = (field: 'notToConfuseWith' | 'related') =>
+    // Without the fallback, a missing field makes the negated check null, which matches nothing.
+    `(_id in coalesce(^.${field}[]._ref, []) || ^._id in coalesce(${field}[]._ref, []))`;
+
+/** The published terms linked to the current one, whichever of the two holds the reference. */
+const linkedTerms = (filter: string) =>
+    `*[_type == "term" && defined(slug.current) && _id != ^._id && ${filter}] | order(lower(term) asc) {
+      term,
+      "slug": slug.current
+    }`;
+
 /**
- * GROQ query for the glossary, sorted alphabetically. References to unpublished terms are left out.
+ * GROQ query for the glossary, sorted alphabetically. Links between terms count in both directions;
+ * a pair set as both shows only as "not to be confused with". References to unpublished terms and
+ * hidden posts are left out.
  */
 export const allTermsQuery = defineQuery(`
   *[_type == "term" && defined(slug.current)] | order(lower(term) asc) {
@@ -187,12 +201,10 @@ export const allTermsQuery = defineQuery(`
       ...,
       ${markDefsProjection}
     },
-    "notToConfuseWith": notToConfuseWith[defined(@->slug.current)]-> {
-      term,
-      "slug": slug.current
-    },
-    "related": related[defined(@->slug.current)]-> {
-      term,
+    "notToConfuseWith": ${linkedTerms(linkedBy('notToConfuseWith'))},
+    "related": ${linkedTerms(`${linkedBy('related')} && !${linkedBy('notToConfuseWith')}`)},
+    "usedIn": *[_type == "post" && hidden != true && defined(slug.current) && references(^._id)] | order(date desc) {
+      title,
       "slug": slug.current
     },
     source { title, url }

@@ -7,15 +7,22 @@
     import type { PageProps } from './$types';
 
     let { data }: PageProps = $props();
+
+    const termLink = ({ term, slug }: { term: string; slug: string }) => ({
+        text: term,
+        href: `#${slug}`,
+    });
 </script>
 
-{#snippet termLinks(label: string, terms: { term: string; slug: string }[])}
-    <p class="reference">
-        {label}:
-        {#each terms as { term, slug }, index (slug)}
-            {index > 0 ? ', ' : ''}<a href="#{slug}">{term}</a>
-        {/each}
-    </p>
+{#snippet links(label: string, items: { text: string; href: string }[])}
+    {#if items.length}
+        <p class="reference">
+            {label}:
+            {#each items as { text, href }, index (href)}
+                {index > 0 ? ', ' : ''}<a {href}>{text}</a>
+            {/each}
+        </p>
+    {/if}
 {/snippet}
 
 <PageTransition>
@@ -36,15 +43,18 @@
                                 components={portableTextComponents}
                             />
                         {/if}
-                        {#if entry.notToConfuseWith?.length}
-                            {@render termLinks(
-                                'Not to be confused with',
-                                entry.notToConfuseWith
-                            )}
-                        {/if}
-                        {#if entry.related?.length}
-                            {@render termLinks('Related', entry.related)}
-                        {/if}
+                        {@render links(
+                            'Not to be confused with',
+                            entry.notToConfuseWith.map(termLink)
+                        )}
+                        {@render links('Related', entry.related.map(termLink))}
+                        {@render links(
+                            'Used in',
+                            entry.usedIn.map(({ title, slug }) => ({
+                                text: title,
+                                href: `/${slug}`,
+                            }))
+                        )}
                         {#if entry.source}
                             <p class="reference">
                                 Source:

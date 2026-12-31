@@ -51,6 +51,8 @@ sessions `devenv` is a shell function wrapping it.
   blocks are highlighted with Shiki in `portable-text/CodeBlock.svelte`.
 - Glossary terms (`term`) are listed on `/glossary`; the `glossaryTerm` mark in a post shows the
   definition in a popover (`portable-text/GlossaryTerm.svelte`). Mark a term on first use only.
+  Links between terms are set on one of the two and show on both; "Used in" lists the posts that
+  link a term. `allTermsQuery` works out both.
 - The site is prerendered (`src/routes/+layout.ts`), so published content only appears after a new
   deploy.
 

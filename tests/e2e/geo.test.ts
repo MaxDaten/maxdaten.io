@@ -278,6 +278,30 @@ test('/glossary has its own title, description and term set', async ({
     );
 });
 
+test('/glossary links between terms go both ways', async ({ page }) => {
+    await page.goto('/glossary');
+    const links = await page.locator('article.entry').evaluateAll((entries) =>
+        entries.flatMap((entry) =>
+            [...entry.querySelectorAll('.reference')].flatMap((line) =>
+                [...line.querySelectorAll('a[href^="#"]')].map((a) => ({
+                    label: line.textContent!.split(':')[0]!.trim(),
+                    from: entry.id,
+                    to: a.getAttribute('href')!.slice(1),
+                }))
+            )
+        )
+    );
+    expect(links.length).toBeGreaterThan(0);
+
+    const key = (label: string, from: string, to: string) =>
+        `${label}: ${from} → ${to}`;
+    const all = links.map(({ label, from, to }) => key(label, from, to));
+    const missing = links
+        .map(({ label, from, to }) => key(label, to, from))
+        .filter((back) => !all.includes(back));
+    expect(missing).toEqual([]);
+});
+
 test('a post carries article tags, word count and its author', async ({
     page,
 }) => {
